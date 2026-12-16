@@ -1,13 +1,13 @@
 # Unit 4 — Short Questions (Priority 1)
 
 ## 1) What is Query Optimization?
-**Query optimization** is the process of selecting an efficient execution plan for a query by transforming it into equivalent forms and estimating costs using statistics and heuristics.
+Query optimization is the process of choosing the most efficient execution plan for a database query among several equivalent alternatives. It applies algebraic transformations and estimates cost using statistics and heuristics so that disk I/O and CPU work are reduced while the query result stays the same.
 
 ## 2) What is a Query Tree?
-A **query tree** is a tree representation of a relational algebra expression where leaves are relations and internal nodes are operations; the root gives the final result.
+A query tree is a tree form of a relational algebra expression used to represent how a query is evaluated. Leaf nodes are base relations or subexpressions, internal nodes are operations such as selection, projection, join, and the root produces the final result shown to the user.
 
 ## 3) What is Heuristic Query Optimization?
-**Heuristic query optimization** uses fixed rules (e.g., push selections and projections early, avoid unnecessary products) to rewrite a query tree into a more efficient form without heavy cost search.
+Heuristic query optimization rewrites a query tree using fixed rules that usually improve performance, such as pushing selections and projections down, combining cascaded operations, and avoiding unnecessary Cartesian products. It is fast and does not rely on detailed cost estimation, though the chosen plan may not always be the globally cheapest.
 
 ## 4) What is OLAP?
 **OLAP (Online Analytical Processing)** supports interactive, multidimensional analysis of large datasets using operations like roll-up, drill-down, slice, and dice.
