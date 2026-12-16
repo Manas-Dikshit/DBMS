@@ -1,51 +1,49 @@
 # Unit 3 — Short Questions (Priority 1)
 
 ## 1) What are ACID properties?
-**ACID** stands for **Atomicity** (all-or-nothing), **Consistency** (valid state to valid state), **Isolation** (concurrent transactions do not interfere improperly), and **Durability** (committed changes persist after crashes).
+ACID properties describe the correctness guarantees of a database transaction. Atomicity means the transaction is all-or-nothing, so either every operation is applied or none are after a failure. Consistency requires the database to move from one valid state to another by satisfying defined rules and constraints. Isolation prevents concurrent transactions from producing the wrong result by hiding intermediate effects, and durability ensures that once a transaction commits, its changes survive crashes through logging and recovery.
 
 ## 2) What is a Transaction?
-A **transaction** is a logical unit of database work that consists of one or more operations and must satisfy ACID properties (executed as a single indivisible unit from the user’s perspective).
+A transaction is a logical unit of work that groups one or more database operations into a single step from the user's point of view. It may include reads and writes that together perform a meaningful task, such as transferring money between accounts. The DBMS treats the transaction as indivisible: it should complete successfully or have no lasting effect. Correct transaction processing protects data even when users run operations concurrently or the system fails.
 
 ## 3) What is Conflict Serializability?
-A schedule is **conflict serializable** if it can be converted into a serial schedule by swapping non-conflicting operations. It is tested using a **precedence graph**: if the graph has no cycle, the schedule is conflict serializable.
+Conflict serializability is a correctness criterion for concurrent schedules. Two operations conflict if they belong to different transactions, access the same data item, and at least one of them is a write. A schedule is conflict serializable if it can be transformed into some serial schedule by swapping only non-conflicting operations. In practice, this property is checked using a precedence graph: if the graph contains no cycle, the schedule is conflict serializable.
 
 ## 4) What is a Precedence Graph?
-A **precedence graph** (serializability graph) has transactions as nodes and a directed edge `Ti → Tj` if `Ti` performs a conflicting operation before `Tj` on the same data item. A cycle means the schedule is **not** conflict serializable.
+A precedence graph, also called a serializability graph, shows ordering dependencies among transactions in a schedule. Each transaction is represented by a node, and a directed edge from Ti to Tj means Ti performed a conflicting operation before Tj on the same data item. The graph helps test conflict serializability because an acyclic graph implies the schedule can be ordered into a serial equivalent. If a cycle appears, the schedule is not conflict serializable.
 
 ## 5) What is a Recoverable Schedule?
-A schedule is **recoverable** if whenever a transaction `Tj` reads a data item written by `Ti` (`Tj` reads from `Ti`), then `Ti` commits **before** `Tj` commits. This prevents reading uncommitted data in a way that forces incorrect commit order.
+A recoverable schedule is one that avoids committing a transaction before the transactions it depended on have committed. In particular, if Tj reads data written by Ti, then Ti must commit before Tj commits. This rule prevents situations where a reader commits based on uncommitted data that is later undone. Without recoverability, crashes or rollbacks can force awkward and sometimes incorrect commit behaviour.
 
 ## 6) What is Two-Phase Locking (2PL)?
-**2PL** requires each transaction to have a **growing phase** (acquire locks only) and a **shrinking phase** (release locks only). Basic 2PL guarantees conflict serializability.
+Two-phase locking is a concurrency control protocol that uses lock requests and releases in two ordered phases. In the growing phase, a transaction may acquire locks but cannot release any lock. In the shrinking phase, it may release locks but cannot acquire new ones. Basic 2PL guarantees conflict serializability for schedules, although it does not by itself prevent deadlocks.
 
 ## 7) What is Shared Lock and Exclusive Lock?
-- **Shared lock (S):** Allows reading; multiple transactions can hold S on the same item simultaneously.
-- **Exclusive lock (X):** Allows reading and writing; only one transaction can hold X (and no S) on the item at a time. X is stronger than S.
+A shared lock (S) allows a transaction to read an item while permitting other transactions to hold shared locks on the same item at the same time. An exclusive lock (X) allows both reading and writing, but it gives sole access to that item for the locking transaction. No other transaction may hold an S or X lock on the item while X is held. This shared/exclusive scheme improves concurrency compared with a single binary lock mode.
 
 ## 8) What is Deadlock?
-A **deadlock** is a state where two or more transactions wait forever for locks held by each other, forming a cycle. It must be resolved by aborting one or more transactions (victim selection).
+Deadlock is a situation in which two or more transactions wait indefinitely because each holds a lock that another transaction needs. The waiting forms a cycle, so none of the transactions can proceed without intervention. Deadlocks are common in locking systems and are usually handled by detection and victim selection followed by rollback, or by prevention and avoidance strategies.
 
 ## 9) What is Growing and Shrinking Phase in 2PL?
-- **Growing phase:** Transaction may obtain new locks but cannot release any lock.
-- **Shrinking phase:** Transaction may release locks but cannot obtain any new lock. These phases ensure serializability in basic 2PL.
+In the growing phase of 2PL, a transaction may request and obtain new locks, but it must not release any lock it already holds. Once the transaction releases its first lock, it enters the shrinking phase, where it may release locks but may not acquire any new ones. This phase separation is what gives basic 2PL its serializability guarantee. Breaking this rule can allow non-serializable interleavings.
 
 ## 10) What is Shadow Paging?
-**Shadow paging** is a recovery technique that keeps a **shadow (old) page table** pointing to original pages and a **current page table** for updates. On commit, the current page table becomes the official one; on abort, discard it and use the shadow. It can reduce logging overhead but has paging/cost trade-offs.
+Shadow paging is a recovery technique that maintains two page tables: a shadow page table for the old committed state and a current page table for updates made by the active transaction. Modified pages are copied or written elsewhere, so the original pages remain unchanged until commit. On commit, the current page table is made the new official table; on abort, it is discarded and the shadow table is used. This approach can reduce some logging work but requires careful page management.
 
 ## 11) What is Database Indexing and why is it needed?
-An **index** is an auxiliary structure that maps a search-key value to the block/address of the matching record. It avoids full table scans, so equality and range queries need only a few index accesses plus the target data block. The cost is extra storage and slower inserts/updates.
+Database indexing is the use of an auxiliary structure that maps search-key values to the locations of records in a file. It is needed because searching a large table by scanning every block is slow and wastes I/O. With a suitable index, the DBMS can locate the relevant blocks quickly and then retrieve only those pages. Indexes improve query speed but require extra storage and can slow down inserts, updates, and deletes.
 
 ## 12) What is ISAM?
-**ISAM (Indexed Sequential Access Method)** stores records in key order and uses a **static multi-level index** (master index, then track/cylinder index) to locate a data block. It supports both sequential access in key order and indexed direct access. Insertions go to an **overflow area**, which can degrade performance if many inserts occur.
+ISAM (Indexed Sequential Access Method) is an indexed file organization in which records are stored in key order and accessed through a static multi-level index such as a master index and a lower-level index. The index points to data blocks, so a search follows the index path before examining the target block. ISAM also supports sequential processing in key order. Insertions are placed in an overflow area, and heavy overflow can reduce performance over time.
 
 ## 13) What is the difference between a primary index and a secondary index?
-A **primary index** is built on the file's ordering key and is usually sparse (one entry per data block). A **secondary index** is built on any other attribute, may be on non-unique values, and is usually dense, with an extra level of indirection to reach records.
+A primary index is built on the ordering key of a file and usually has one entry per data block, so it is typically sparse. A secondary index is built on some other attribute that may not determine the physical order of records, so it is often dense and may require extra lookups. Secondary indexes are useful for search keys other than the primary ordering key. Because they are built on different keys, the number of index entries and the access path can differ significantly.
 
 ## 14) What is the difference between a dense index and a sparse index?
-A **dense index** has one index entry for every record, so lookup reaches a record directly. A **sparse index** has one entry per data block; the desired record is found by searching within that block. Dense indexes are faster but larger; sparse indexes are smaller but need one extra block search.
+A dense index contains one index entry for every record in the file, which allows the search to point directly to the record or its location. A sparse index contains entries for only some search-key values, usually one per data block, so the system may need to search within the block after finding the right index entry. Dense indexes are faster for some lookups but larger in size. Sparse indexes are smaller but add a small extra search step inside the block.
 
 ## 15) What is a B+ tree index and how does it differ from a B-tree?
-A **B+ tree** is a balanced multi-way tree where **only leaf nodes hold record pointers** and the leaves are linked for range scans; internal nodes hold only keys. In a **B-tree**, keys and record pointers can appear in both internal and leaf nodes. B+ trees are preferred in DBMS because ordered leaf chains make range queries efficient.
+A B+ tree is a balanced multi-way search tree in which all record pointers are stored in the leaf nodes, and the leaves are linked together for efficient range scans. Internal nodes store only keys to guide the search down to the correct leaf. In a B-tree, keys and record pointers may appear in both internal and leaf nodes, which can make range queries less convenient. For this reason, B+ trees are more common in database systems than B-trees.
 
 ## 16) What is a hash index? Name its types.
-A **hash index** computes a bucket address directly from the key using a hash function `h(key)`, giving fast equality lookup. Types: **static hashing** (fixed buckets, overflow chains) and **dynamic hashing**, which grows gracefully — **extendable hashing** (global depth plus a bucket directory) and **linear hashing** (buckets expanded one at a time). Hash indexes do not support efficient range queries.
+A hash index uses a hash function on the search key to compute the address of a bucket that holds the record pointers or records. This gives very fast equality lookups, often close to one or a few disk accesses, but it does not support efficient range searches. Static hashing uses a fixed number of buckets and may suffer from overflow chains as the file grows. Dynamic hashing expands gracefully and includes methods such as extendable hashing and linear hashing.
