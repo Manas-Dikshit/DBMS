@@ -1,15 +1,13 @@
-# Previous Year Questions — December 2022
+# Previous Year Questions — December 2022 (SET 4)
 
-## Source
-Original paper: `DBMS PYQs.pdf` (scanned). Text layer not available via automated extraction, so original question text may be marked `[Unclear in original PDF]` where unreadable.
+**Subject:** Database Management Systems (CSC353), Semester V  
+**Full Marks:** 60 | **Time:** 3 Hours  
 
 ## Files
 - [Short Questions](Short-Questions.md)
 - [Long Questions](Long-Questions.md)
-- [Solutions folder](Solutions/)
+- [Solutions](Solutions/)
 
-## Status checklist
-- [ ] All compulsory short questions extracted and answered
-- [ ] All unit-wise long questions extracted and answered
-- [ ] Diagrams included where required
-- [ ] Numericals solved step-by-step where applicable
+## Notes
+- Q2(b) refers to an ER diagram on page 5 (not textually provided here) — reproduce from original PDF when solving.
+- Q6(b), Q7(b) have faint numeric/schedule details in scan — verify against original.
