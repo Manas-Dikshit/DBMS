@@ -1,7 +1,7 @@
 # Progress Log
 
 ## Completed
-- Full repository structure under `DBMS-Complete-Question-Bank/`: unit-wise study material, PYQs (2022–2025), practice problems, quick revision, root `README.md`, `CONTRIBUTING.md`.
+- Flat repository structure at the `DBMS/` root: unit-wise study material, PYQs (2022–2025), practice problems, quick revision, `README.md`, `CONTRIBUTING.md`. The old `DBMS-Complete-Question-Bank/` wrapper folder was removed.
 - Unit 1–4: README + Long P1/P2 + Short P1/P2, all written with answers and Mermaid/ASCII diagrams.
 - All long answers expanded with extra explanation/reasoning where useful.
 - PYQs 2022–2025: Short + Long files populated from the paper text supplied by the user, with original numbering/marks. Items whose original diagram or schedule was not legible are flagged in the files rather than invented.
