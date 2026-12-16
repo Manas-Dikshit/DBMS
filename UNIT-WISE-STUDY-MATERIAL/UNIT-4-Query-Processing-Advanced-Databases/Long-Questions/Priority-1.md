@@ -79,7 +79,7 @@ Big Data refers to datasets whose size, speed of generation, and variety exceed 
 2. **Velocity:** fast generation and processing needs (streams, logs).
 3. **Variety:** structured, semi-structured, and unstructured data.
 4. **Veracity:** quality, trustworthiness, and uncertainty of data.
-5. **Value:** useful insight or business benefit extracted from data.
+5. **Variability:** data changes over time — formats, schemas and meanings may vary (e.g., evolving fields or units).
 
 ### Comparison with relational databases
 | Aspect | Big Data systems | Relational databases |
@@ -93,7 +93,7 @@ Big Data refers to datasets whose size, speed of generation, and variety exceed 
 ### Conclusion
 Big Data extends beyond traditional RDBMS scale and variety; the five Vs summarize its defining challenges.
 
-**Extra explanation:** For the five Vs, give one example each: volume (petabytes of logs), velocity (streaming clicks), variety (text, images, JSON), veracity (biased or noisy data), and value (useful predictions). This is safer than only listing the terms.
+**Extra explanation:** For the five Vs, give one example each: volume (petabytes of logs), velocity (streaming clicks), variety (text, images, JSON), veracity (biased or noisy data), and variability (changing field names or units over time). This is safer than only listing the terms.
 
 ---
 

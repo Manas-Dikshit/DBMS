@@ -352,11 +352,11 @@ A **Data Warehouse** is a centralized, **subject-oriented, integrated, time-vari
 - **Velocity:** High speed of data generation and need for fast processing.
 - **Variety:** Many formats/types (text, images, logs, JSON, etc.).
 - **Veracity:** Uncertainty/quality issues in data.
-- **Value:** Extracting meaningful insights/business value from data.
+- **Variability:** Data changes over time; formats, schemas and meanings may vary.
 
 
 
-**Extra explanation:** Volume, velocity, and variety are the classic three Vs; veracity and value are widely added in modern definitions. The five-V answer is safest for university exams because it covers data quality and usefulness as well as size, speed, and format.
+**Extra explanation:** Volume, velocity, and variety are the classic three Vs; veracity and variability are widely added in modern definitions. The five-V answer is safest for university exams because it covers data quality and change over time as well as size, speed, and format.
 
 ---
 

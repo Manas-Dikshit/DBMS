@@ -418,7 +418,7 @@ This applies heuristic rules: early projection, doing joins after reducing attri
 2. **Velocity:** Speed of data generation and processing (real-time/near real-time streams).
 3. **Variety:** Different data types/formats (structured, semi-structured JSON/XML, unstructured text/images/video).
 4. **Veracity:** Trustworthiness/quality of data (noise, inconsistency, uncertainty).
-5. **Value:** Usefulness of data for decision-making/business value (insights gained).
+5. **Variability:** Data changes over time; formats, schemas and meanings can vary.
 
 **Conclusion:** Big Data systems address scale, speed, and variety beyond traditional RDBMS, characterized by the 5Vs.
 

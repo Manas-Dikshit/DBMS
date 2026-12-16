@@ -19,7 +19,7 @@ A **data warehouse** is a centralized, integrated, subject-oriented, time-varian
 **Big Data** refers to extremely large and complex datasets that are difficult to process with traditional databases, typically characterized by high volume, velocity, variety, and related dimensions.
 
 ## 7) List the five Vs of Big Data.
-Common **5 Vs**: **Volume**, **Velocity**, **Variety**, **Veracity**, **Value** (definitions vary slightly by source but these are widely used).
+Common **5 Vs**: **Volume**, **Velocity**, **Variety**, **Veracity**, **Variability** (definitions vary slightly by source but these are widely used). Variability means the data and its meaning change over time — formats, schemas and units may vary.
 
 ## 8) What is a Spatial Database?
 A **spatial database** stores and queries data related to objects in space (geometric/location data), supporting spatial types and queries (e.g., distance, overlap, within region).
