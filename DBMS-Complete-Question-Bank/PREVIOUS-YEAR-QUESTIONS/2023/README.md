@@ -1,14 +1,13 @@
-# Previous Year Questions — December 2023
+# Previous Year Questions — December 2023 (SET 3)
 
-## Source
-Original paper: `DBMS PYQs.pdf` (scanned). Automated extraction shows no text layer. Mark any unreadable text as `[Unclear in original PDF]`.
+**Subject:** Database Management Systems (CSC353), Semester V  
+**Full Marks:** 60 | **Time:** 3 Hours  
 
 ## Files
 - [Short Questions](Short-Questions.md)
 - [Long Questions](Long-Questions.md)
-- [Solutions folder](Solutions/)
+- [Solutions](Solutions/)
 
-## Checklist
-- [ ] Short questions transcribed and answered
-- [ ] Long questions (all units) transcribed and answered
-- [ ] Diagrams and numericals completed
+## Notes
+- Section A labelled 10×2 in header but paper shows items (a)–(j); all transcribed below.
+- Q6(b), Q7(b) contain numeric/index details — verify figures against original scan if needed.
