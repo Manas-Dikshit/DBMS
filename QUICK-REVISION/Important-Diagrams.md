@@ -17,6 +17,7 @@ flowchart TB
 ## 2) Transaction states
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> Active
     Active --> PartiallyCommitted
     Active --> Failed

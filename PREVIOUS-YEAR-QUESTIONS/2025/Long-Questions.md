@@ -246,6 +246,7 @@ A **transaction** is a logical unit of work that must be executed reliably.
 **State transition diagram (Mermaid):**
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> Active
     Active --> PartiallyCommitted: Last statement executed
     Active --> Failed: Error detected

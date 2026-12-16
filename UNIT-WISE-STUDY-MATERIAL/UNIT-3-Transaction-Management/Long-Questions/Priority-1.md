@@ -18,6 +18,7 @@ A **transaction** is a logical unit of database work that must execute reliably 
 
 ```mermaid
 stateDiagram-v2
+    direction LR
     [*] --> Active
     Active --> PartiallyCommitted: Last operation
     Active --> Failed: Error
