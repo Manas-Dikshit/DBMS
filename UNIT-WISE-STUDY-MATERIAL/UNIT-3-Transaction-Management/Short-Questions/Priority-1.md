@@ -31,3 +31,21 @@ A **deadlock** is a state where two or more transactions wait forever for locks 
 
 ## 10) What is Shadow Paging?
 **Shadow paging** is a recovery technique that keeps a **shadow (old) page table** pointing to original pages and a **current page table** for updates. On commit, the current page table becomes the official one; on abort, discard it and use the shadow. It can reduce logging overhead but has paging/cost trade-offs.
+
+## 11) What is Database Indexing and why is it needed?
+An **index** is an auxiliary structure that maps a search-key value to the block/address of the matching record. It avoids full table scans, so equality and range queries need only a few index accesses plus the target data block. The cost is extra storage and slower inserts/updates.
+
+## 12) What is ISAM?
+**ISAM (Indexed Sequential Access Method)** stores records in key order and uses a **static multi-level index** (master index, then track/cylinder index) to locate a data block. It supports both sequential access in key order and indexed direct access. Insertions go to an **overflow area**, which can degrade performance if many inserts occur.
+
+## 13) What is the difference between a primary index and a secondary index?
+A **primary index** is built on the file's ordering key and is usually sparse (one entry per data block). A **secondary index** is built on any other attribute, may be on non-unique values, and is usually dense, with an extra level of indirection to reach records.
+
+## 14) What is the difference between a dense index and a sparse index?
+A **dense index** has one index entry for every record, so lookup reaches a record directly. A **sparse index** has one entry per data block; the desired record is found by searching within that block. Dense indexes are faster but larger; sparse indexes are smaller but need one extra block search.
+
+## 15) What is a B+ tree index and how does it differ from a B-tree?
+A **B+ tree** is a balanced multi-way tree where **only leaf nodes hold record pointers** and the leaves are linked for range scans; internal nodes hold only keys. In a **B-tree**, keys and record pointers can appear in both internal and leaf nodes. B+ trees are preferred in DBMS because ordered leaf chains make range queries efficient.
+
+## 16) What is a hash index? Name its types.
+A **hash index** computes a bucket address directly from the key using a hash function `h(key)`, giving fast equality lookup. Types: **static hashing** (fixed buckets, overflow chains) and **dynamic hashing**, which grows gracefully — **extendable hashing** (global depth plus a bucket directory) and **linear hashing** (buckets expanded one at a time). Hash indexes do not support efficient range queries.

@@ -11,12 +11,14 @@
 ## Selective question coverage (prompt list)
 | Section | Unit 1 | Unit 2 | Unit 3 | Unit 4 |
 |---|---|---|---|---|
-| Long P1 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Long P1 | 5/5 | 5/5 | 7/7 | 5/5 |
 | Long P2 | 5/5 | 5/5 | 5/5 | 5/5 |
-| Short P1 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Short P1 | 10/10 | 10/10 | 16/16 | 10/10 |
 | Short P2 | 6/6 | 5/5 | 4/4 | 7/7 |
 
-Note: Unit 2 Long P2 originally contained 3 questions while the checklist expected 5. Two standard Unit 2 Priority-2 questions (semi/left-outer join and relational integrity constraints) were added so the file matches the documented count.
+Notes:
+- Unit 2 Long P2 originally contained 3 questions while the checklist expected 5. Two standard Unit 2 Priority-2 questions (semi/left-outer join and relational integrity constraints) were added so the file matches the documented count.
+- Unit 3 gained two Priority-1 long questions (ISAM/indexing types; B/B+ trees and hashing) and six Priority-1 short questions because indexing is part of Unit 3. The original five-plus-ten questions remain unchanged.
 
 ## PYQ coverage
 | Year | Short | Long | Notes |
