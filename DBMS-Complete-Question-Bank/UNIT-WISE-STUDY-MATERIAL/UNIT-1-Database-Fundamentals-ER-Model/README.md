@@ -14,5 +14,5 @@ This unit covers database basics, DBMS advantages, three-schema architecture and
 
 ## Recommended study flow
 1. Read definitions and ER notations first.
-2. Practice drawing ER/EER diagrams (see `diagrams/` notes in long answers).
+2. Practice drawing ER/EER diagrams using the Mermaid/ASCII figures in the long answers.
 3. Solve mapping and comparison questions with small examples.

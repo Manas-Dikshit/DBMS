@@ -6,7 +6,6 @@
 ## Files
 - [Short Questions](Short-Questions.md)
 - [Long Questions](Long-Questions.md)
-- [Solutions](Solutions/) (optional detailed notes)
 
 ## Structure (as given)
 - **Section A:** Compulsory Short Questions (10 × 2)

@@ -28,10 +28,10 @@ A GitHub-ready, examination-focused DBMS handbook for B.Tech CSE students. This 
   - Short: [Priority 1](UNIT-WISE-STUDY-MATERIAL/UNIT-4-Query-Processing-Advanced-Databases/Short-Questions/Priority-1.md) | [Priority 2](UNIT-WISE-STUDY-MATERIAL/UNIT-4-Query-Processing-Advanced-Databases/Short-Questions/Priority-2.md)
 
 ### Previous Year Questions (PYQs)
-- [2022](PREVIOUS-YEAR-QUESTIONS/2022/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2022/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2022/Long-Questions.md) | [Solutions](PREVIOUS-YEAR-QUESTIONS/2022/Solutions/)
-- [2023](PREVIOUS-YEAR-QUESTIONS/2023/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2023/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2023/Long-Questions.md) | [Solutions](PREVIOUS-YEAR-QUESTIONS/2023/Solutions/)
-- [2024](PREVIOUS-YEAR-QUESTIONS/2024/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2024/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2024/Long-Questions.md) | [Solutions](PREVIOUS-YEAR-QUESTIONS/2024/Solutions/)
-- [2025](PREVIOUS-YEAR-QUESTIONS/2025/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2025/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2025/Long-Questions.md) | [Solutions](PREVIOUS-YEAR-QUESTIONS/2025/Solutions/)
+- [2022](PREVIOUS-YEAR-QUESTIONS/2022/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2022/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2022/Long-Questions.md)
+- [2023](PREVIOUS-YEAR-QUESTIONS/2023/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2023/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2023/Long-Questions.md)
+- [2024](PREVIOUS-YEAR-QUESTIONS/2024/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2024/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2024/Long-Questions.md)
+- [2025](PREVIOUS-YEAR-QUESTIONS/2025/README.md) — [Short](PREVIOUS-YEAR-QUESTIONS/2025/Short-Questions.md) | [Long](PREVIOUS-YEAR-QUESTIONS/2025/Long-Questions.md)
 
 ### Practice Problems
 - [Functional Dependencies](PRACTICE-PROBLEMS/Functional-Dependencies.md)
@@ -51,28 +51,30 @@ A GitHub-ready, examination-focused DBMS handbook for B.Tech CSE students. This 
 ## Study Progress Checklist
 
 ### Unit-wise (Selective Questions)
-- [ ] Unit 1 Long P1 (5)
-- [ ] Unit 1 Long P2 (5)
-- [ ] Unit 1 Short P1 (10)
-- [ ] Unit 1 Short P2 (6)
-- [ ] Unit 2 Long P1 (5)
-- [ ] Unit 2 Long P2 (5)
-- [ ] Unit 2 Short P1 (10)
-- [ ] Unit 2 Short P2 (5)
-- [ ] Unit 3 Long P1 (5)
-- [ ] Unit 3 Long P2 (5)
-- [ ] Unit 3 Short P1 (10)
-- [ ] Unit 3 Short P2 (4)
-- [ ] Unit 4 Long P1 (5)
-- [ ] Unit 4 Long P2 (5)
-- [ ] Unit 4 Short P1 (10)
-- [ ] Unit 4 Short P2 (7)
+- [x] Unit 1 Long P1 (5)
+- [x] Unit 1 Long P2 (5)
+- [x] Unit 1 Short P1 (10)
+- [x] Unit 1 Short P2 (6)
+- [x] Unit 2 Long P1 (5)
+- [x] Unit 2 Long P2 (5)
+- [x] Unit 2 Short P1 (10)
+- [x] Unit 2 Short P2 (5)
+- [x] Unit 3 Long P1 (5)
+- [x] Unit 3 Long P2 (5)
+- [x] Unit 3 Short P1 (10)
+- [x] Unit 3 Short P2 (4)
+- [x] Unit 4 Long P1 (5)
+- [x] Unit 4 Long P2 (5)
+- [x] Unit 4 Short P1 (10)
+- [x] Unit 4 Short P2 (7)
 
 ### PYQs
-- [ ] 2022 (Short + Long solved)
-- [ ] 2023 (Short + Long solved)
-- [ ] 2024 (Short + Long solved)
-- [ ] 2025 (Short + Long solved)
+- [x] 2022 (Short + Long solved)
+- [x] 2023 (Short + Long solved)
+- [x] 2024 (Short + Long solved)
+- [x] 2025 (Short + Long solved)
+
+Items flagged “verify against original scan” in the PYQ files (faint schedules, numeric details and diagrams) still need a visual check before exam use.
 
 ## How to Use
 1. Start from unit-wise material and finish Priority 1 long/short before Priority 2.

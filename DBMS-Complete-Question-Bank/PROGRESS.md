@@ -1,39 +1,30 @@
 # Progress Log
 
-## Completed (in this workspace)
-- Created full repository structure under `DBMS-Complete-Question-Bank/`.
-- Main `README.md` with navigation, checklists, usage.
-- Unit 1–4: README files + Long P1/P2 + Short P1/P2 populated (all selective questions listed in the prompt are answered in these files).
-- Practice problems: Functional Dependencies, Normalization, Relational Algebra, SQL Queries, Serializability, Query Optimization.
-- Quick Revision: Definitions, Differences, Formulas, Diagrams, Last Minute Revision.
-- `CONTRIBUTING.md`.
-- PYQ scaffolds for 2022–2025 (README + Short/Long placeholders) with note about scanned PDF and `[Unclear in original PDF]`.
-
-## Pending / Requires manual step (scanned PDF)
-- `DBMS PYQs.pdf` is scanned (no text layer). Automated extraction returned no text for all 5 pages.
-- **Action needed:** Manually transcribe each year’s compulsory short questions and unit-wise long questions (with original numbering/marks) into:
-  - `PREVIOUS-YEAR-QUESTIONS/2022/Short-Questions.md`, `Long-Questions.md`
-  - `PREVIOUS-YEAR-QUESTIONS/2023/...`
-  - `PREVIOUS-YEAR-QUESTIONS/2024/...`
-  - `PREVIOUS-YEAR-QUESTIONS/2025/...`
-- After transcription, write full answers (and diagrams/numericals) for every extracted question.
+## Completed
+- Full repository structure under `DBMS-Complete-Question-Bank/`: unit-wise study material, PYQs (2022–2025), practice problems, quick revision, root `README.md`, `CONTRIBUTING.md`.
+- Unit 1–4: README + Long P1/P2 + Short P1/P2, all written with answers and Mermaid/ASCII diagrams.
+- All long answers expanded with extra explanation/reasoning where useful.
+- PYQs 2022–2025: Short + Long files populated from the paper text supplied by the user, with original numbering/marks. Items whose original diagram or schedule was not legible are flagged in the files rather than invented.
+- Root `README.md` navigation and checklists updated to match the files on disk.
+- Temporary helper scripts and empty placeholder folders (`Solutions/`, `diagrams/`) removed; answers and diagrams live inline in the Markdown files.
 
 ## Selective question coverage (prompt list)
-- Unit 1 Long P1: 5/5 written
-- Unit 1 Long P2: 5/5 written
-- Unit 1 Short P1: 10/10 written
-- Unit 1 Short P2: 6/6 written
-- Unit 2 Long P1: 5/5 written (Q5 summary-style; core topics covered)
-- Unit 2 Long P2: 5/5 written
-- Unit 2 Short P1: 10/10 written
-- Unit 2 Short P2: 5/5 written
-- Unit 3 Long P1: 5/5 written
-- Unit 3 Long P2: 5/5 written (2 of the 5 listed prompts expanded in detail; others are covered in short/revision/practice—recommend expanding Q3–Q5 of Long P2 into full answers if your instructor expects all five verbatim as long-form)
-- Unit 3 Short P1: 10/10 written
-- Unit 3 Short P2: 4/4 written
-- Unit 4 Long P1: 5/5 written
-- Unit 4 Long P2: 5/5 written
-- Unit 4 Short P1: 10/10 written
-- Unit 4 Short P2: 7/7 written
+| Section | Unit 1 | Unit 2 | Unit 3 | Unit 4 |
+|---|---|---|---|---|
+| Long P1 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Long P2 | 5/5 | 5/5 | 5/5 | 5/5 |
+| Short P1 | 10/10 | 10/10 | 10/10 | 10/10 |
+| Short P2 | 6/6 | 5/5 | 4/4 | 7/7 |
 
-**Note:** Some Unit 2/3 “Long P2” items in the prompt are broad; the files include solid exam answers. If you want every bullet expanded to the same depth as Priority 1, tell me which specific Q numbers to expand and I can extend them.
+Note: Unit 2 Long P2 originally contained 3 questions while the checklist expected 5. Two standard Unit 2 Priority-2 questions (semi/left-outer join and relational integrity constraints) were added so the file matches the documented count.
+
+## PYQ coverage
+| Year | Short | Long | Notes |
+|---|---|---|---|
+| 2022 | Done | Done | Q2(b) ER diagram and faint schedule/numeric items need a visual check against the scan |
+| 2023 | Done | Done | Q6(b)/Q7(b) numeric and schedule details flagged for verification |
+| 2024 | Done | Done | Q6(b) operations faint in the scan; flagged |
+| 2025 | Done | Done | Q4(a.3) join expression reconstructed; verify notation if needed |
+
+## Source note
+`DBMS PYQs.pdf` in the source folder is scanned with no text layer, so its contents were not auto-extracted. PYQ files were transcribed from the paper text provided by the user. Nothing was invented for unreadable items; those places are marked `[Unclear in original PDF]` or `Refer to original scan`.

@@ -80,3 +80,56 @@ TRC expresses queries declaratively using tuple variables and logic formulas; it
 
 **Extra explanation:** Tuple relational calculus is non-procedural: it states a condition for result tuples. Membership (`t ∈ R`), logical connectives, and quantifiers are the key notation. Keep every quantified variable connected by a condition, or the expression may become unsafe.
 
+---
+
+## Q4) Explain Semi Join and Left Outer Join with suitable examples. (5–6 marks)
+
+### Semi Join
+A **semi join** (`⋉`) returns tuples from the left relation that have at least one matching tuple in the right relation; columns of the right relation are **not** included.
+
+`R ⋉ S = π_{attrs(R)}(R ⋈ S)`
+
+Example: `Student ⋉ Enroll` returns only students who have enrolled in at least one course, without repeating a student once per enrolment.
+
+**Use:** In distributed databases it reduces network cost, because only the join-attribute values of the right relation need to be shipped before the full result is assembled.
+
+### Left Outer Join
+A **left outer join** (`⟕`) keeps every tuple of the left relation. If no match exists in the right relation, the right-side attributes are filled with `NULL`.
+
+Example: `Student ⟕ Enroll` lists all students, including those with no enrolment; their enrolment columns show `NULL`.
+
+### Comparison
+| Aspect | Semi Join | Left Outer Join |
+|---|---|---|
+| Output columns | Only left relation | Left + right relation |
+| Unmatched left tuples | Dropped | Kept with `NULL` on right |
+| Duplicate left rows | Eliminated | One per matching right row |
+
+### Conclusion
+Semi join answers “does a match exist?” while left outer join answers “show everything from the left, with matches where they exist.”
+
+**Extra explanation:** Semi join is useful in distributed databases because it transfers only the joining attribute values, reducing network cost. Left outer join is useful when unmatched rows must still appear; the missing side is padded with `NULL`s.
+
+---
+
+## Q5) Explain the relational integrity constraints with suitable examples. (5–6 marks)
+
+### Introduction
+Integrity constraints are rules that keep data in a relation correct and consistent. They are declared in the schema and enforced by the DBMS for every insert, update, and delete.
+
+### Constraints
+1. **Domain constraint:** Every attribute value must come from its declared domain (type/range). Example: `Age` must be an integer in 0–120.
+2. **Key constraint:** No two tuples may have the same primary-key value. Example: `RollNo` uniquely identifies a student.
+3. **Entity integrity:** A primary key cannot be `NULL`. Example: `Student(RollNo, ...)` requires a non-null `RollNo`.
+4. **Referential integrity:** A foreign key must match an existing primary key or be `NULL` if allowed. Example: `Enroll.RollNo` must refer to an existing `Student.RollNo`.
+5. **User-defined constraint:** Business rules such as `Salary ≥ 0` or `Grade ∈ {A,B,C,D,F}`.
+6. **Not-null and uniqueness constraints:** Required attributes cannot be null; alternate keys must be unique.
+
+### Enforcement
+Constraints may be declared with SQL (`PRIMARY KEY`, `FOREIGN KEY`, `CHECK`, `NOT NULL`, `UNIQUE`, `DEFAULT`) or implemented through triggers. The DBMS rejects operations that would violate them, and can optionally cascade updates/deletes through foreign keys.
+
+### Conclusion
+Domain, key, entity, referential, and user-defined constraints together protect correctness; declaring them in the schema is preferable because all applications then obey the same rules.
+
+**Extra explanation:** Relational constraints protect correctness from accidental or malicious invalid input. Domain constraints restrict types and ranges, keys identify records, entity integrity protects primary keys, and referential integrity protects links among relations.
+

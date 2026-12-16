@@ -6,7 +6,6 @@
 ## Files
 - [Short Questions](Short-Questions.md)
 - [Long Questions](Long-Questions.md)
-- [Solutions](Solutions/)
 
 ## Notes
 - Section A labelled 10×2 in header but paper shows items (a)–(j); all transcribed below.

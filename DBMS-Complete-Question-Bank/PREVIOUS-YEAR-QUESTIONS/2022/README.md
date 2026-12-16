@@ -6,7 +6,6 @@
 ## Files
 - [Short Questions](Short-Questions.md)
 - [Long Questions](Long-Questions.md)
-- [Solutions](Solutions/)
 
 ## Notes
 - Q2(b) refers to an ER diagram on page 5 (not textually provided here) — reproduce from original PDF when solving.
