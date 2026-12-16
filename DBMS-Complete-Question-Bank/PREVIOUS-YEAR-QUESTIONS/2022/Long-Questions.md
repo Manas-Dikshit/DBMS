@@ -12,6 +12,10 @@
 **Specialization (top-down):** Divides a superclass into subclasses by distinguishing features.  
 *Example:* `PERSON(SSN, Name, Address)` specialized into `STUDENT(Major)`, `FACULTY(Rank, Salary)`. Constraints: disjoint/overlapping, total/partial control membership.
 
+
+
+**Extra explanation:** In EER modelling, these two directions are complementary rather than contradictory. Generalization is useful when a designer first notices repeated attributes in several entity types and wants a cleaner conceptual model. Specialization is useful when a broad entity type has subgroups that need extra attributes or relationships. In examination answers, always name the superclass, list the subclasses, and state whether the hierarchy is disjoint/overlapping and total/partial; these details earn marking points.
+
 ---
 
 ### Q2(b) — 6 Marks
@@ -37,6 +41,10 @@
 
 **Answer:** DBMS overcomes file-system problems: redundancy/inconsistency, difficult access, data isolation, integrity and atomicity issues, poor concurrency, weak security, and program–data dependence. DBMS gives centralized data, constraints, SQL access, transactions (ACID), concurrency control, backup/recovery, authorization/views, and data independence — enabling reliable, efficient, multi-user data management.
 
+
+
+**Extra explanation:** A file-based system often requires each application program to understand record layout, file location, and field order. If a field changes, several programs may fail or silently read wrong data. In contrast, a DBMS keeps schema information in the catalog and applications ask for data by name through SQL, so storage changes can be hidden from users.
+
 ---
 
 ### Q3(b) — 5 Marks
@@ -46,6 +54,10 @@
 **3-tier:** Presentation tier (UI) → Application tier (business logic/server) → Data tier (DBMS/database). Improves scalability, security, and maintainability.
 
 **Data independence (three-schema):** **Logical** — change conceptual schema with minimal effect on external views/apps. **Physical** — change internal storage/indexes without changing conceptual schema. Mappings between schema levels enable this.
+
+
+
+**Extra explanation:** A neat way to remember the three tiers is: presentation tier shows data, application tier processes rules, and data tier stores data. This is related to, but not identical to, the three-schema architecture: external, conceptual, and internal schemas describe data abstraction, while the three-tier architecture describes system deployment layers.
 
 ---
 
@@ -88,12 +100,20 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 
 **Answer:** Normalization removes redundancy and update/insert/delete anomalies using FDs. 2NF removes partial dependency on composite keys; 3NF removes transitive dependency of non-prime attributes; BCNF requires every non-trivial FD to have a superkey LHS (stricter). Examples as before (Enroll, Emp–Dept, R(S,C,I)).
 
+
+
+**Extra explanation:** A relation with redundant data suffers three common anomalies: insertion anomaly (cannot store a fact without an unrelated fact), deletion anomaly (losing a fact unintentionally), and modification anomaly (same fact must be changed in many rows). Normalization targets these anomalies by decomposing the relation into smaller relations, each describing one theme.
+
 ---
 
 ### Q5(b) — 5 Marks
 **Find the minimal set of FDs / Minimum Cover for:** \( F=\{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow AC,\ D\rightarrow E\} \). (same as 2023/2025 Q5b)
 
 **Answer:** Minimal cover is **{A→B, AB→C, D→A, D→E}** (steps: RHS split gives D→A,D→C; D→C redundant via D→A→B→AB gives C).
+
+
+
+**Extra explanation:** In the given FD set, `D→C` is redundant because `D→A` gives `A`, then `A→B` gives `B`, and with `A,B` available `AB→C` derives `C`. This is why the final minimal cover contains `D→A` and `D→E` but not `D→C`. Always verify minimal cover with closure tests: reduce RHS to one attribute, remove extraneous LHS attributes, then remove redundant FDs.
 
 ---
 
@@ -106,12 +126,20 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 1. **Lost update:** Two transactions read same X and write back based on old value ⇒ one update overwritten. Example: T1 reads X=100 adds 10 writes 110; T2 reads 100 adds 20 writes 120 ⇒ final 120 loses T1’s +10.  
 2. **Dirty read:** T2 reads X written by uncommitted T1; if T1 aborts, T2 used invalid data. Example: T1 sets X=500 (uncommitted), T2 reads 500, T1 aborts restoring 400 ⇒ T2 acted on dirty value.
 
+
+
+**Extra explanation:** Concurrency problems occur because transactions are interleaved at the operation level. A proper schedule must preserve the effect of some serial execution. Locking, timestamp ordering, or optimistic control prevents a transaction from overwriting or reading values that another transaction has not finished processing.
+
 ---
 
 ### Q6(b) — 4 Marks
 **Disk blocks B=512, P=6, Pr=7, 30,000 EMPLOYEE records fixed length. Fields as given (total 116 bytes +1 deletion = 117? Or sum: 30+9+9+40+10+8+1+4+4+1 = 116). Primary index on SSN. Calculate (1) index blocks, (2) data blocks.**
 
 **Answer:** Record size = 30+9+9+40+10+8+1+4+4+1 = 116 bytes. Records/block = floor(512/116)=4. Data blocks = ceil(30000/4)=7500. Index entry = SSN(9)+block pointer(6)=15 bytes. Entries/block = floor(512/15)=34. Index entries = 7500 ⇒ index blocks = ceil(7500/34)=221. **(1) 221 blocks, (2) 7500 blocks.**
+
+
+
+**Extra explanation:** The calculation assumes unspanned fixed-length records, so a record cannot cross a block boundary. If variable-length records or spanning were allowed, the blocking factor calculation would change. In exams, state this assumption explicitly before computing records per block.
 
 ---
 
@@ -121,12 +149,20 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 **Answer:** **Physical database tuning** adjusts physical design (indexes, partitioning, storage, buffers) to improve performance without changing logical schema.  
 **ISAM:** records stored in key order with multi-level static indexes; to find a key, search indexes to locate the data block then search inside block — avoids full sequential scan (e.g. find SSN via index instead of checking 30,000 records sequentially). Overflow handling exists but improves access time in general.
 
+
+
+**Extra explanation:** ISAM is static; inserts go to an overflow area and heavy overflow can reduce efficiency. B+ trees are dynamic alternatives that rebalance automatically. In exam answers, highlight that ISAM improves access because the index narrows the search to one block instead of scanning the whole file.
+
 ---
 
 ### Q7(b) — 5 Marks
 **Consider the following schedule S… Test whether (1) schedule suffers from deadlock or not (2) schedule is 2-Phase Locked or not.** *(sequence faint in original scan — see PDF page 5.)*
 
 **Answer:** Use method: list L/R/W/U in order, track lock acquisitions/releases per transaction, build wait-for if any request blocked ⇒ check cycles for deadlock; for 2PL check no lock acquired after any unlock per transaction. (Provide the reconstructed sequence from the original scan before finalizing.)
+
+
+
+**Extra explanation:** For 2PL, write down each transaction's lock/unlock sequence separately. If a transaction acquires any lock after its first unlock, it violates 2PL. For deadlock, check whether one transaction waits for a lock held by another that is itself waiting in a cycle; no cycle means no deadlock.
 
 ---
 
@@ -137,12 +173,20 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 
 **Answer:** Process of choosing efficient execution plan; components: parser/translator, optimizer (heuristics + cost + catalog), execution engine, catalog/statistics. Diagram as in 2023 Q8a.
 
+
+
+**Extra explanation:** Another way to describe optimizer components is: parser checks syntax, translator produces relational algebra, optimizer applies transformations and cost estimates, and executor runs the chosen physical operators. The catalog supplies table cardinality, available indexes, and selectivity information used in costing.
+
 ---
 
 ### Q8(b) — 5 Marks
 **Explain how Data Warehousing Systems work.**
 
 **Answer:** Data warehouses collect data from multiple operational sources via **ETL** (Extract, Transform, Load): extract data, clean/integrate/standardize it, load into warehouse. Data stored in subject-oriented, time-variant, non-volatile form (often star/snowflake). Users run **OLAP/BI queries** for analysis (roll-up, drill-down). Metadata and access tools support reporting; periodic refresh keeps data current for analysis (not real-time OLTP).
+
+
+
+**Extra explanation:** ETL is central to warehousing: Extract pulls data from source systems, Transform cleans and standardizes it, and Load stores it in the warehouse. Operational databases focus on current transactions, whereas warehouses focus on integrated historical data for decision support.
 
 ---
 
@@ -189,3 +233,6 @@ Given:
 **Write a note on NoSQL Database.**
 
 **Answer:** **NoSQL databases** are non-relational data stores designed for large-scale, distributed, and flexible data needs. They support models such as **key-value**, **document**, **column-family**, and **graph**. Key features: **schema flexibility**, **horizontal scalability**, high availability, and often **BASE** (Basically Available, Soft state, Eventually consistent) rather than strict ACID in some systems. They are used in web apps, big data, real-time analytics, and IoT where scalability and variety matter more than complex joins/strict transactions (though some offer tunable consistency). Examples: Redis, MongoDB, Cassandra, Neo4j.
+
+
+**Extra explanation:** NoSQL systems are not a single product or model. Key-value, document, column-family, and graph stores solve different problems. The common design goal is scalability and flexibility for data that does not fit neatly into a fixed relational schema or extremely large distributed workload.

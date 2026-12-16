@@ -15,6 +15,9 @@
 
 ---
 
+
+**Extra explanation:** An FD is a constraint on all legal instances of a relation, not a statement about one snapshot only. When proving or disproving an FD, use closure and look for a counterexample with two tuples that agree on the left side but differ on the right side.
+
 ## Q2) Explain the difference between 4NF and 5NF. (5–6 marks)
 
 ### 4NF (Fourth Normal Form)
@@ -38,6 +41,9 @@ A relation is in **5NF** if it is in **4NF** and **cannot be decomposed into sma
 | Common in practice | Rare in typical exams except the classic example |
 
 ---
+
+
+**Extra explanation:** The practical value of 4NF and 5NF is mostly in design theory. 4NF deals with independent multivalued facts, while 5NF deals with join dependencies among three or more relations. Most routine database designs stop at 3NF or BCNF unless redundancy clearly remains.
 
 ## Q3) What is Relational Calculus? Explain Tuple Relational Calculus. (5–6 marks)
 
@@ -70,3 +76,7 @@ A TRC expression should be **safe** (return finite results) by ensuring variable
 
 ### Conclusion
 TRC expresses queries declaratively using tuple variables and logic formulas; it is the theoretical basis related to SQL’s declarative nature.
+
+
+**Extra explanation:** Tuple relational calculus is non-procedural: it states a condition for result tuples. Membership (`t ∈ R`), logical connectives, and quantifiers are the key notation. Keep every quantified variable connected by a condition, or the expression may become unsafe.
+

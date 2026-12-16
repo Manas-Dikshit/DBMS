@@ -28,6 +28,9 @@ Deadlock needs cycle breaking (prevention/detection); starvation needs fair sche
 
 ---
 
+
+**Extra explanation:** Deadlock and starvation are different. Deadlock means a cycle of blocked transactions; starvation means one transaction waits indefinitely because it is never selected. Deadlock detection uses cycle checks; starvation prevention uses fairness or priority aging.
+
 ## Q2) Explain conflict schedules and view serializable schedules. (5–6 marks)
 
 ### Conflict schedule / conflict serializability
@@ -37,6 +40,9 @@ Two operations **conflict** if they belong to different transactions, access the
 A schedule is **view serializable** if it is view equivalent to some serial schedule. Key conditions: same initial reads, same read-from relationships, and same final writes on each data item. Every conflict serializable schedule is view serializable; the converse is not always true, and testing view serializability is harder (NP-complete in general). Practical systems typically enforce conflict serializability (e.g., via 2PL).
 
 ---
+
+
+**Extra explanation:** Conflict serializability is easier to test than view serializability, so most practical protocols target it. View equivalence compares initial reads, read-from relationships, and final writes; every conflict serializable schedule is view serializable, but not every view serializable schedule is conflict serializable.
 
 ## Q3) Explain different types of schedules with suitable examples. (5–6 marks)
 
@@ -66,6 +72,9 @@ Schedules are classified by interleaving and correctness properties (serializabi
 
 ---
 
+
+**Extra explanation:** In schedule questions, list operations in a single timeline before drawing any graph. Then mark conflicting pairs only when they involve different transactions, the same item, and at least one write. This prevents false edges.
+
 ## Q4) What is transaction processing? Explain the lost update problem and temporary or dirty read problem. (5–6 marks)
 
 ### Transaction processing
@@ -87,6 +96,9 @@ Transaction processing coordinates concurrent and failed executions; lost update
 
 ---
 
+
+**Extra explanation:** Lost update and dirty read are classic isolation failures. Lost update comes from blind overwrites based on stale reads; dirty read comes from using uncommitted writes. Locking and suitable isolation levels prevent both.
+
 ## Q5) Explain physical database tuning with suitable examples. (5–6 marks)
 
 ### Definition
@@ -106,3 +118,7 @@ Monitor slow queries → identify bottlenecks (full scans, bad joins) → apply 
 
 ### Conclusion
 Physical tuning optimizes performance via indexes, partitioning, storage, caching, and controlled denormalization while keeping logical design stable; changes should be data-driven and tested.
+
+
+**Extra explanation:** Physical tuning should be guided by measured workload. Create indexes for frequent predicates, avoid too many indexes on update-heavy tables, partition very large relations, and refresh optimizer statistics so plans remain accurate.
+

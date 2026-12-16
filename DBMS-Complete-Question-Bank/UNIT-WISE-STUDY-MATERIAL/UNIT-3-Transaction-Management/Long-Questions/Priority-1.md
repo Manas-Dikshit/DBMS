@@ -3,86 +3,111 @@
 ## Q1) Explain the properties of a transaction (ACID properties) and transaction states with a state transition diagram. (5–8 marks)
 
 ### Introduction
-A **transaction** is a logical unit of work on a database that must be executed reliably. Database systems guarantee correctness using **ACID properties** and manage execution through defined **transaction states**.
+A **transaction** is a logical unit of database work that must execute reliably even with errors, crashes, and concurrency. DBMS guarantees correctness through ACID properties and tracks states.
 
-### ACID properties
-1. **Atomicity:** Transaction is all-or-nothing. Either all operations are performed or none are (after failure, partial effects are undone).
-2. **Consistency:** A transaction takes the database from one valid state to another valid state, preserving all defined rules (constraints, cascades, triggers as specified).
-3. **Isolation:** Concurrent transactions should not interfere improperly; each should appear to execute as if alone (depending on isolation level).
-4. **Durability:** Once a transaction is committed, its changes survive system crashes (ensured by logging/recovery).
+### ACID
+- **Atomicity:** All-or-nothing execution. On failure, partial effects are rolled back.
+- **Consistency:** A transaction moves a valid database state to another valid state, respecting constraints.
+- **Isolation:** Concurrent transactions do not see each other's intermediate effects improperly; the effect is as if executed alone at some isolation level.
+- **Durability:** Committed changes survive crashes, supported by logging/recovery.
 
-**Example:** Bank transfer debiting Account A and crediting Account B must be atomic; balances must remain consistent; concurrent transfers must be isolated; committed transfer must be durable.
+**Example:** Bank transfer debit/credit must either both occur or neither occur; committed transfer must not disappear after restart.
 
 ### Transaction states
-Common states:
-- **Active:** Transaction is executing read/write operations.
-- **Partially committed:** Final statement executed; changes may be in memory/buffers, waiting to ensure commit is possible.
-- **Committed:** Changes are permanently recorded.
-- **Failed:** Normal execution can no longer proceed (error or violation).
-- **Aborted:** Transaction rolled back; database restored to state before transaction started (may be restarted or terminated).
+**Active** (executing), **Partially committed** (last operation done, awaiting final commit), **Committed** (changes permanent), **Failed** (cannot continue), **Aborted** (rolled back).
 
-### State transition diagram (Mermaid)
 ```mermaid
 stateDiagram-v2
     [*] --> Active
-    Active --> PartiallyCommitted: Last operation done
-    Active --> Failed: Error occurs
-    PartiallyCommitted --> Committed: Write/commit successful
-    PartiallyCommitted --> Failed: Commit fails
-    Failed --> Aborted: Rollback done
+    Active --> PartiallyCommitted: Last operation
+    Active --> Failed: Error
+    PartiallyCommitted --> Committed: Commit success
+    PartiallyCommitted --> Failed: Commit failure
+    Failed --> Aborted: Rollback
     Aborted --> [*]
     Committed --> [*]
 ```
 
-### Brief explanation of transitions
-- Active → Partially Committed: after the last instruction, system checks feasibility (constraints, logs ready).
-- Partially Committed → Committed: commit record written and changes guaranteed by recovery mechanism.
-- Active/Partially Committed → Failed: runtime error, constraint violation, deadlock abort, or system failure detected.
-- Failed → Aborted: undo all effects (rollback). After abort, the transaction may be restarted (if transient) or ended.
-
 ### Conclusion
-ACID properties define correctness guarantees for transactions; transaction states and transitions describe the lifecycle from start to commit/abort, supported by concurrency control and recovery subsystems.
+ACID defines correctness guarantees; transaction states define the lifecycle from start to commit or abort.
+
+**Extra explanation:** ACID properties are often tested with a banking example. Use one transfer operation to explain all four: atomicity prevents half-transfer, consistency preserves balances, isolation hides intermediate states, and durability preserves the committed result after a crash.
 
 ---
 
 ## Q2) What is Two-Phase Locking Protocol (2PL)? Explain Strict, Conservative and Rigorous 2PL. (5–8 marks)
 
-### Introduction
-**Two-Phase Locking (2PL)** is a concurrency control protocol that uses locks to ensure **conflict serializability** of schedules. Transactions must follow rules about when they can acquire and release locks.
+### 2PL
+Two-phase locking requires each transaction to pass through:
+1. **Growing phase:** acquire locks, release none.
+2. **Shrinking phase:** release locks, acquire none.
 
-### Two-Phase Locking (basic)
-A transaction follows 2PL if it has two phases:
-- **Growing phase:** Transaction may acquire locks but **may not release** any lock.
-- **Shrinking phase:** Transaction may release locks but **may not acquire** any new lock.
+Basic 2PL guarantees **conflict serializability** but not deadlock freedom and does not by itself ensure recoverability/cascadelessness.
 
-Basic 2PL guarantees **conflict serializability** but does **not** guarantee **cascadelessness** and may allow some recovery issues (dirty reads possible in some interpretations unless combined with strict rules) and can cause **deadlocks**.
-
-### Strict 2PL
-- Follows 2PL rules.
-- **Holds all exclusive (write) locks until commit or abort.**
-- Shared locks may be released earlier in some definitions, but commonly in strict 2PL write locks held to end; often stated as: “a transaction releases no locks until it commits or aborts” in a strict form used in practice? (Exam convention varies.) A common exam definition: **Strict 2PL** requires that any data item written by a transaction is locked in exclusive mode and **not released until the transaction commits or aborts**. This helps avoid **cascading aborts**.
-- **Advantage:** Cascadeless schedules (generally), easier recovery.
-
-### Conservative 2PL (Static 2PL)
-- Transaction **must lock all data items it will ever need before it begins execution** (pre-declaration).
-- If it cannot obtain all required locks, it waits without holding some locks in a way that causes issues? Or simply does not start? Standard: acquire all locks at start (growing phase is effectively done at beginning); then execute; then release in shrinking phase.
-- **Advantage:** **Deadlock-free** (no cyclical waiting formed because it does not wait while holding partial set in the usual dynamic way? Or more directly, it does not request locks later).  
-- **Disadvantage:** Hard to know all items in advance; reduced concurrency; may lock unused items.
-
-### Rigorous 2PL
-- Follows 2PL.
-- **Holds all locks (both shared and exclusive) until commit or abort.**
-- Stronger than strict 2PL.
-- **Advantage:** Produces **conflict serializable** and also **strict** schedules in terms of locking; easy recovery; no cascading aborts.
-- **Disadvantage:** Lower concurrency (locks held longer).
-
-### Summary table
-| Protocol | Lock acquisition | Lock release | Deadlock-free? | Cascadeless help |
-|---|---|---|---|---|
-| Basic 2PL | Growing then shrinking | After growing phase | No | No guarantee |
-| Conservative 2PL | All at beginning | After execution (shrinking) | Yes (generally) | Can help |
-| Strict 2PL | 2PL + keep X locks to end | X locks until commit/abort | No | Yes (avoids cascading aborts) |
-| Rigorous 2PL | 2PL + keep all locks to end | All until commit/abort | No | Yes (strong) |
+### Variants
+- **Strict 2PL:** Follows 2PL and holds **exclusive locks until commit/abort**, preventing cascading aborts in common textbook form.
+- **Conservative (static) 2PL:** Acquires **all required locks before execution begins**. If any cannot be obtained, transaction waits before holding partial locks. Usually deadlock-free but lowers concurrency.
+- **Rigorous 2PL:** Holds **all locks (shared and exclusive) until commit/abort**. Strong and easy recovery, but lowest concurrency.
 
 ### Conclusion
-2PL ensures serializability by phase rules; strict/rigorous variants improve recoverability by delaying releases, while conservative 2PL avoids deadlocks by pre-locking at the cost of concurrency.
+Basic 2PL ensures serializability; strict/rigorous improve recovery safety; conservative prevents deadlock at the cost of flexibility.
+
+**Extra explanation:** In 2PL answers, always distinguish what is guaranteed and what is not. Basic 2PL guarantees conflict serializability but may deadlock. Strict and rigorous 2PL improve recovery behavior; conservative 2PL reduces deadlock risk but needs advanced knowledge of all accessed items.
+
+---
+
+## Q3) What are serial and non-serial schedules? Explain conflict serializability using a precedence graph. (5–8 marks)
+
+### Serial and non-serial schedules
+A **serial schedule** executes transactions completely one after another, with no interleaving. A **non-serial schedule** interleaves operations of multiple transactions to improve concurrency.
+
+### Conflict serializability
+Two operations conflict if they are from different transactions, access the same data item, and at least one is a write. A schedule is conflict serializable if it can be transformed into a serial schedule by swapping **non-conflicting** operations.
+
+### Precedence graph
+Nodes = transactions. Edge \( Ti \rightarrow Tj \) if a conflicting operation of Ti occurs before a conflicting operation of Tj. The schedule is conflict serializable **iff the graph is acyclic**. A topological order of an acyclic graph gives an equivalent serial schedule.
+
+### Conclusion
+Conflict serializability is the practical correctness test used in DBMS concurrency control; cycles in the precedence graph identify nonserializable interleavings.
+
+**Extra explanation:** When drawing a precedence graph, place one node per transaction and add an edge for every conflicting ordered pair. A single cycle is enough to reject conflict serializability. If no cycle exists, a topological order gives an equivalent serial schedule.
+
+---
+
+## Q4) Explain Shared and Exclusive locking. How are they better than binary locking? (5–8 marks)
+
+### Lock modes
+- **Shared (S) lock:** for reading. Multiple transactions may hold S on the same item.
+- **Exclusive (X) lock:** for writing. Only one transaction may hold X, and no S lock coexists with it.
+
+### Compatibility (S vs X)
+| Current / Request | S | X |
+|---|---|---|
+| S | Yes | No |
+| X | No | No |
+
+### Better than binary locking
+Binary locking has only locked/unlocked, so all accesses are effectively exclusive. Even two readers conflict unnecessarily. Multiple-mode S/X locking permits **concurrent readers** while ensuring exclusive writing, improving concurrency without sacrificing correctness.
+
+### Conclusion
+S/X locking is the standard basis for 2PL and recoverable concurrency control because it balances safety and parallelism.
+
+**Extra explanation:** Shared/exclusive locking is a multiple-mode locking scheme. It is superior to one-mode binary locking because it permits concurrent readers while still ensuring that a writer has exclusive access. Compatibility tables are very effective in exam answers.
+
+---
+
+## Q5) Explain database recovery techniques: Deferred Update, Immediate Update, Shadow Paging. (5–8 marks)
+
+### Deferred Update
+Actual database writes are deferred until transaction commit. Uncommitted changes stay in buffers/log. On abort, no database undo is needed because nothing was applied. Redo may still be needed if commit is recorded before all writes reach disk.
+
+### Immediate Update
+Updates may be written to the database before commit. Logs record old and new values. On failure/abort, undo is required for uncommitted transactions; redo may be required for committed changes not fully written.
+
+### Shadow Paging
+Two page tables are kept: a **shadow** table pointing to old pages and a **current** table pointing to updated copies. On commit, current becomes official; on abort, discard current and keep shadow. It avoids conventional undo for page-level changes but may waste pages.
+
+### Conclusion
+Deferred update reduces undo work, immediate update gives earlier disk changes but needs both undo/redo, and shadow paging switches page tables at commit.
+
+**Extra explanation:** For recovery answers, state what is written to disk before failure and whether undo/redo is needed. Deferred update mainly needs redo in some designs, immediate update needs undo and redo, and shadow paging switches page tables at commit.

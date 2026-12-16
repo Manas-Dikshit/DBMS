@@ -6,78 +6,113 @@
 Functional dependencies (FDs) describe constraints between attributes in a relation. They are fundamental for key discovery and normalization (2NF, 3NF, BCNF).
 
 ### Definition
-A **functional dependency** `X → Y` holds on relation `R` if for every valid instance of `R`, whenever two tuples have the same values for all attributes in `X`, they must also have the same values for all attributes in `Y`. Here `X` is the **determinant** and `Y` is the **dependent**.
+A **functional dependency** \( X \rightarrow Y \) holds on relation \( R \) if for every valid instance of \( R \), whenever two tuples have the same values for all attributes in \( X \), they must also have the same values for all attributes in \( Y \). Here \( X \) is the determinant and \( Y \) is the dependent.
 
-**Example:** In `STUDENT(RollNo, Name, Dept)`, `RollNo → Name, Dept` usually holds.
+**Example:** In `STUDENT(RollNo, Name, Dept)`, `RollNo → Name, Dept`.
 
-### Inference rules (Armstrong’s axioms, summary)
-- **Reflexivity:** If `Y ⊆ X`, then `X → Y`.
-- **Augmentation:** If `X → Y`, then `XZ → YZ`.
-- **Transitivity:** If `X → Y` and `Y → Z`, then `X → Z`.
-(Union, decomposition, pseudotransitivity follow from these.)
+### Inference rules (Armstrong’s axioms)
+- **Reflexivity:** If \( Y \subseteq X \), then \( X \rightarrow Y \).
+- **Augmentation:** If \( X \rightarrow Y \), then \( XZ \rightarrow YZ \).
+- **Transitivity:** If \( X \rightarrow Y \) and \( Y \rightarrow Z \), then \( X \rightarrow Z \).
 
-### Minimal Cover (Minimal Set of FDs)
-A set of FDs `F_min` is a **minimal cover** of `F` if:
-1. Every FD in `F_min` has a **single attribute** on the right side.
-2. No FD can be removed from `F_min` without changing the closure (no redundant FDs).
-3. No attribute can be removed from the **left side** of any FD in `F_min` (no extraneous LHS attributes).
+### Minimal Cover
+A set of FDs \( F_{min} \) is a **minimal cover** if (1) every FD has a single attribute on the RHS, (2) no FD is redundant, and (3) no LHS attribute is extraneous.
 
-### Algorithm (standard steps)
-1. **Right side reduction:** Replace each `X → Y1Y2...` with `X → Y1, X → Y2, ...`
-2. **Left side reduction (remove extraneous attributes):** For each FD `X → A`, for each `B ∈ X`, check if `A ∈ (X − {B})^+` under remaining FDs; if yes, remove `B` from LHS.
-3. **Remove redundant FDs:** For each FD `f` in turn, check if `f` is implied by `F − {f}` (i.e. right side attribute derivable from LHS of `f` using others); if yes, delete `f`.
+**Algorithm:** split RHS → remove extraneous LHS attributes by closure tests → remove redundant FDs.
 
-### Worked example
-Let `F = {A → BC, B → C, A → B, AB → C}`. Find minimal cover.
-
-**Step 1 (RHS to single attributes):** `A → B, A → C, B → C, A → B, AB → C` → after removing duplicate `A → B`, we get `{A → B, A → C, B → C, AB → C}`.
-
-**Step 2 (LHS reduction):** Check `AB → C`.
-Compute closure of `A` under `{A → B, A → C, B → C}`: `A^+ = {A,B,C}` so `C` is derivable from `A` alone. Thus `B` is extraneous in `AB → C`. Replace by `A → C`.
-Now set is `{A → B, A → C, B → C, A → C}` → remove duplicate `A → C`: `{A → B, A → C, B → C}`.
-
-**Step 3 (remove redundant FDs):** Check `A → C`: can we derive `C` from `{A → B, B → C}`? `A^+ (without A→C) = {A,B,C}` gives `C` — yes, redundant. Remove it. Remaining `{A → B, B → C}`.
-Check others: `A → B` not derivable without it? `A^+ = {A}` under `{B→C}` no. `B → C` no. So minimal cover is **`{A → B, B → C}`**.
+**Worked example:** \( F=\{A\rightarrow BC, B\rightarrow C, A\rightarrow B, AB\rightarrow C\} \).  
+Split RHS: \( A→B, A→C, B→C, AB→C \). In `AB→C`, using `A→B,A→C,B→C`, \( A^+ = \{A,B,C\} \), so B is extraneous; replace by `A→C`. Now `A→C` is redundant because \( A→B, B→C \) derive C. Final minimal cover: **\( \{A→B, B→C\} \)**.
 
 ### Conclusion
-Minimal cover simplifies FDs while preserving the same closure, making key finding and normalization easier. Always apply RHS split, LHS reduction, then redundancy removal in order.
+Minimal cover is the simplified equivalent set of FDs used for key finding and normalization. Present each step with closure justification in exams.
+
+**Extra explanation:** In numerical FD questions, present each step with a short reason. Examiners award marks for algorithm and verification, not just the final cover. After finding candidate keys, recheck by computing closure of the proposed key and of every proper subset.
 
 ---
 
 ## Q2) Explain normalization. Explain 2NF, 3NF and BCNF with suitable examples. (5–8 marks)
 
 ### Introduction
-**Normalization** is the process of organizing relations to reduce redundancy and avoid update anomalies (insertion, deletion, modification). It uses FDs (and sometimes MVDs) to decompose relations into better structures.
+**Normalization** organizes relations to reduce redundancy and avoid insertion, deletion, and modification anomalies. It decomposes relations using functional dependencies.
 
-### Normal forms (overview)
-- **1NF:** Atomic (indivisible) attribute values; no repeating groups.
-- Higher forms remove specific anomalies based on keys and dependencies.
+### 2NF
+A relation is in 2NF if it is in 1NF and no **non-prime** attribute is **partially dependent** on any candidate key.  
+Example: `Enroll(SID,CID,SName,Grade)`, key `(SID,CID)`, with `SID→SName` violates 2NF. Decompose into `Student(SID,SName)` and `Enroll(SID,CID,Grade)`.
 
-### 2NF (Second Normal Form)
-A relation is in **2NF** if it is in **1NF** and **no non-prime attribute is partially dependent** on any candidate key.  
-- **Partial dependency:** A non-prime attribute depends on a proper subset of a composite candidate key.  
-- If the candidate key is a single attribute, 1NF relations with non-prime attributes are typically in 2NF (check carefully).
+### 3NF
+A relation is in 3NF if it is in 2NF and no non-prime attribute is **transitively dependent** on a candidate key. Equivalent rule: for every non-trivial \( X→A \), X must be superkey OR A must be prime.  
+Example: `Emp(EID,EName,DeptID,DeptName)` with `EID→DeptID, DeptID→DeptName` violates 3NF; split into `Emp(EID,EName,DeptID)` and `Dept(DeptID,DeptName)`.
 
-**Example (violation):** `Enroll(StudentID, CourseID, StudentName, Grade)` with candidate key `(StudentID, CourseID)`. `StudentName → StudentID?` No, better: `StudentID → StudentName` means `StudentName` depends only on part of the key → partial dependency.  
-**Fix:** Decompose into `Student(StudentID, StudentName)` and `Enroll(StudentID, CourseID, Grade)`.
-
-### 3NF (Third Normal Form)
-A relation is in **3NF** if it is in **2NF** and **no non-prime attribute is transitively dependent** on any candidate key.  
-Equivalently (standard): for every FD `X → A` with `A` non-prime, `X` must be a **superkey**, OR `A` must be a **prime attribute** (part of some candidate key).
-
-**Example (violation):** `Emp(EmpID, EmpName, DeptID, DeptName)` with `EmpID → DeptID`, `DeptID → DeptName` (transitive). `DeptName` depends on `DeptID`, not directly on key.  
-**Fix:** `Emp(EmpID, EmpName, DeptID)` and `Dept(DeptID, DeptName)`.
-
-### BCNF (Boyce–Codd Normal Form)
-A relation is in **BCNF** if for every non-trivial FD `X → A`, `X` is a **superkey**. (Stricter than 3NF in some cases.)
-
-**Example (violation of BCNF but sometimes 3NF):** `CourseTeach(Student, Course, Instructor)` with FDs `{(Student, Course) → Instructor, Instructor → Course}`. Candidate keys can be `(Student, Course)` and `(Student, Instructor)`. The FD `Instructor → Course`: `Instructor` is not a superkey → violates BCNF.  
-**Fix:** Decompose into `Teach1(Instructor, Course)` and `Teach2(Student, Instructor)`.
-
-### Comparison (short)
-- 2NF removes partial dependency on composite keys.
-- 3NF removes transitive dependency of non-prime attributes.
-- BCNF removes all non-trivial FDs where LHS is not a superkey (may split relations further; sometimes loses dependency preservation).
+### BCNF
+A relation is in BCNF if for every non-trivial \( X→A \), **X is a superkey**.  
+Example: `R(S,C,I)` with FDs `(S,C)→I` and `I→C`, and keys `(S,C)` and `(S,I)`. `I→C` violates BCNF because I is not a superkey. Decompose into `R1(I,C)` and `R2(S,I)`.
 
 ### Conclusion
-Normalization progresses from 1NF to 2NF/3NF/BCNF to reduce anomalies. Choose decomposition carefully to balance redundancy removal and dependency/lossless requirements.
+2NF removes partial dependency, 3NF removes transitive dependency of non-prime attributes, and BCNF requires every determinant to be a superkey.
+
+**Extra explanation:** To justify each normal form, name the violating dependency: partial dependency for 2NF, transitive dependency for 3NF, and a non-superkey determinant for BCNF. Then decompose and show that the new relations satisfy the target normal form.
+
+---
+
+## Q3) What is Multivalued Dependency? Explain 4NF and 5NF with suitable examples. (5–8 marks)
+
+### Multivalued Dependency (MVD)
+An MVD \( X \twoheadrightarrow Y \) holds if, for a fixed X value, the set of Y values is independent of the values of other attributes in the relation. MVDs model independent multivalued facts.
+
+**Difference from FD:** `X→Y` constrains a single determined value set in function of X; `X↠Y` allows a set of independent Y values. FDs drive 2NF–BCNF; MVDs drive 4NF.
+
+### 4NF
+A relation is in 4NF if it is in BCNF and has no non-trivial MVD \( X \twoheadrightarrow Y \) where X is not a superkey.  
+Example: `EmpSkillProject(EID,Skill,Project)` with `EID ↠ Skill` and `EID ↠ Project` independently causes repeated pairs. Decompose into `EmpSkill(EID,Skill)` and `EmpProject(EID,Project)`.
+
+### 5NF (PJNF)
+A relation is in 5NF if it is in 4NF and has no non-trivial join dependency not implied by candidate keys. It avoids redundancy that appears only when three or more relations are joined. Classic example: a ternary supplier–part–project relation that decomposes into binary relations without loss.
+
+### Conclusion
+4NF removes redundancy caused by independent multivalued facts; 5NF removes special join-dependency redundancy.
+
+**Extra explanation:** A useful MVD example is an employee with many skills and many projects. Storing every skill-project pair repeats both facts unnecessarily. Splitting into `EmpSkill` and `EmpProject` preserves exactly the same information with less redundancy.
+
+---
+
+## Q4) Explain Relational Algebra operators with suitable examples: Selection, Projection, Join, Rename, Generalized Projection. (5–8 marks)
+
+### Relational Algebra
+Relational algebra is a **procedural** query language in which operators take relations as input and return relations as output (closure property).
+
+1. **Selection (σ):** Filters tuples satisfying a predicate. \( \sigma_{Salary>50000}(EMP) \).
+2. **Projection (π):** Selects required attributes and removes duplicates. \( \pi_{Name,Dept}(EMP) \).
+3. **Join (⋈):** Combines related tuples from two relations. Theta join uses an arbitrary condition; equi join uses equality; natural join uses all common attributes. \( EMP \bowtie_{EMP.DeptID=DEPT.DeptID} DEPT \).
+4. **Rename (ρ):** Renames a relation or attributes. \( \rho_{E(ID,Name)}(EMP) \).
+5. **Generalized projection:** Allows expressions in the projection list. \( \pi_{EID, Salary*12 \rightarrow AnnualSalary}(EMP) \).
+
+### Conclusion
+Selection reduces tuples, projection reduces attributes, join connects relations, rename provides clarity, and generalized projection computes derived values.
+
+**Extra explanation:** When writing relational algebra, mention the degree of the result. Selection does not change attributes, projection reduces attributes, join combines attributes, and rename changes names. This helps verify an expression even before evaluating data.
+
+---
+
+## Q5) Convert SQL queries into equivalent Relational Algebra and Tuple Relational Calculus statements. (5–8 marks)
+
+### Introduction
+SQL is declarative; relational algebra is procedural; tuple relational calculus (TRC) is logic-based. Conversion rules:
+- `SELECT` → projection \( \pi \)
+- `WHERE` → selection \( \sigma \)
+- `FROM`/`JOIN` → join \( \bowtie \)
+- TRC: \( \{t \mid P(t)\} \), using `∃` for joined relations.
+
+### Example 1
+SQL: `SELECT Name FROM Student WHERE Dept='CSE';`  
+RA: \( \pi_{Name}(\sigma_{Dept='CSE'}(Student)) \)  
+TRC: \( \{t.Name \mid t \in Student \land t.Dept='CSE'\} \)
+
+### Example 2
+SQL: `SELECT S.Name, C.Title FROM Student S JOIN Enroll E ON S.RollNo=E.RollNo JOIN Course C ON E.CID=C.CID;`  
+RA: \( \pi_{S.Name,C.Title}(Student \bowtie Enroll \bowtie Course) \)  
+TRC: \( \{\langle s.Name,c.Title\rangle \mid s\in Student \land \exists e\in Enroll\,\exists c\in Course\,(e.RollNo=s.RollNo \land c.CID=e.CID)\} \)
+
+### Conclusion
+Conversion becomes systematic when each SQL clause is mapped to one algebra or logic construct, and each joined relation is represented by an existential variable in TRC.
+
+**Extra explanation:** SQL is declarative while relational algebra is procedural. For conversion, translate `WHERE` into selection, `SELECT` into projection, and joins into `⋈` conditions. For tuple calculus, use an existential quantifier for each joined table and keep only the requested attributes in the result tuple.

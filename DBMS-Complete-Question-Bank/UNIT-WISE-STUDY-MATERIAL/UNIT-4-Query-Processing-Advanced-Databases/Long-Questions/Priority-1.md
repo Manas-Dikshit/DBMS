@@ -3,95 +3,145 @@
 ## Q1) What is Query Optimization? Explain its components and functions with a suitable diagram. (5–8 marks)
 
 ### Introduction
-**Query optimization** is the process of choosing the most efficient execution strategy (query execution plan) for a given query. Since many equivalent relational algebra expressions/plans exist, the DBMS optimizer selects one with lower estimated cost (I/O, CPU, memory).
+A SQL query can be executed by many equivalent plans with very different costs. **Query optimization** selects a low-cost plan while preserving the query result.
 
 ### Definition
-**Query optimization** is the activity of transforming a query into an equivalent form and selecting a physical plan that minimizes resource usage and response time while producing the same result.
+Query optimization is the process of translating a query into equivalent forms and choosing an execution plan with minimal estimated cost (I/O, CPU, memory).
 
-### Components (typical)
-1. **Parser and translator:** Checks syntax, validates schema, produces an initial internal representation (e.g., relational algebra/tree).
-2. **Query optimizer:** Generates equivalent plans, estimates costs using statistics (catalog), applies heuristics/rules and/or cost models, chooses best plan.
-3. **Execution engine (query executor):** Executes the chosen plan using operators (scan, index, join methods, sort, etc.).
+### Components and functions
+- **Parser:** checks syntax and produces parse tree.
+- **Translator:** validates schema and produces relational algebra/query tree.
+- **Optimizer:** applies heuristics, generates alternative plans, estimates cost using catalog statistics, and selects the best plan.
+- **Catalog/statistics:** provides table sizes, indexes, histograms/selectivity.
+- **Execution engine:** performs scans, joins, sorts, and aggregates for the chosen plan.
 
-### Functions of query optimizer
-- **Equivalent transformations:** Apply algebraic rules (selection/projection pushdown, join reordering, associativity/commutativity where valid).
-- **Plan generation:** Create alternative logical/physical plans (different join orders, join algorithms like nested loop/hash/merge).
-- **Cost estimation:** Estimate tuples, disk blocks, CPU cost using metadata (table sizes, indexes, selectivity).
-- **Plan selection:** Pick plan with lowest estimated cost.
-- **Heuristic optimization:** Use rules of thumb (e.g., do selections early).
-- **Cost-based optimization:** Compare estimated costs of multiple plans.
-
-### Diagram (conceptual flow)
 ```mermaid
 flowchart LR
-    A[SQL Query] --> B[Parser & Translator]
-    B --> C[Initial Query Tree / RA]
-    C --> D[Optimizer<br/>Heuristics + Cost Estimation]
-    D --> E[Optimal Execution Plan]
-    E --> F[Query Executor]
-    F --> G[Result]
-    H[(System Catalog<br/>Stats, Indexes)] --> D
+    A[SQL Query] --> B[Parser]
+    B --> C[Translator]
+    C --> D[Initial Query Tree]
+    D --> E[Optimizer<br/>Heuristics + Cost Model]
+    F[(Catalog / Stats)] --> E
+    E --> G[Chosen Execution Plan]
+    G --> H[Execution Engine]
+    H --> I[Result]
 ```
 
-### Example (idea)
-A join of three tables with a selective condition on one table: optimizer may push the selection down, choose an index scan, and select join order to reduce intermediate results.
-
 ### Conclusion
-Query optimization improves performance by systematically exploring equivalent plans and selecting a low-cost execution strategy using catalog statistics, heuristics, and cost models.
+Optimization is essential because equivalent logical forms can differ widely in performance; catalog-driven plan selection improves response time and resource use.
+
+**Extra explanation:** Cost is usually dominated by disk I/O in traditional DBMS textbooks, but CPU and memory matter too. Catalog statistics such as tuple counts, histograms, and index availability guide cost estimates. A good answer distinguishes logical plan generation from physical operator choice.
 
 ---
 
 ## Q2) Explain heuristic-based query optimization with a suitable example and query tree. (5–8 marks)
 
 ### Introduction
-**Heuristic (rule-based) optimization** uses a fixed set of rules to transform a query tree into a more efficient form without extensive cost estimation. It is fast and commonly applied as a first step (often combined with cost-based methods later).
+Heuristic optimization uses fixed rules rather than exhaustive cost comparison to improve a query tree quickly.
 
 ### Common heuristics
-1. Perform **selection (σ)** as early as possible (selection pushdown) to reduce tuple count.
-2. Perform **projection (π)** early to reduce attributes (and intermediate width).
-3. Combine cascaded selections/projections into one when possible.
-4. Compute the **smallest intermediate results first** (reorder joins carefully, often pushing filters).
-5. Avoid Cartesian products if possible; use joins with conditions.
-6. Store common subexpressions logically (conceptually) when repeated.
+1. Push selections down as early as possible.
+2. Push projections down while retaining attributes needed later.
+3. Combine cascaded selections/projections.
+4. Avoid Cartesian products when join conditions exist.
+5. Compute smaller intermediate results first where possible.
 
 ### Example
-Consider relations: `STUDENT(RollNo, Name, DeptID)`, `DEPT(DeptID, DName)`, query: names of students in department ‘CSE’.
+SQL idea: names of students in CS department.
 
-SQL (idea): `SELECT Name FROM STUDENT S, DEPT D WHERE S.DeptID=D.DeptID AND D.DName='CSE';`
+Initial tree: \( \pi_{Name}(\sigma_{Dept='CS'}(Student \bowtie Enroll)) \) if the filter on Student is intended.  
+Heuristic rewrite: \( \pi_{Name}((\sigma_{Dept='CS'}(Student)) \bowtie Enroll) \) — filtering Student before join reduces the number of tuples entering the join.
 
-**Initial query tree (conceptual):**
-- π_{Name}
-  - σ_{D.DName='CSE'}
-    - ⋈_{S.DeptID=D.DeptID}
-      - STUDENT (S)
-      - DEPT (D)
-
-**After heuristics (push selection down):**
-- π_{Name}
-  - ⋈_{S.DeptID=D.DeptID}
-    - STUDENT (S)
-    - σ_{DName='CSE'}(DEPT (D))
-
-This reduces `DEPT` rows before the join, lowering cost.
-
-### Query tree (ASCII sketch)
 ```
-                π_Name
-                   \
-                    ⋈ (S.DeptID=D.DeptID)
-                   / \
-              STUDENT   σ_{DName='CSE'}
-                         \
-                         DEPT
+              π_Name
+                |
+               ⋈
+              / \
+ σ_{Dept='CS'}   Enroll
+      |
+   Student
 ```
-
-### Advantages
-- Simple, fast, does not always need detailed statistics.
-- Often produces good plans for typical queries.
-
-### Limitations
-- May not find the globally optimal plan (no cost comparison among all alternatives).
-- Order of joins may still be poor without cost-based tuning.
 
 ### Conclusion
-Heuristic optimization improves query trees by applying rules like early selection and projection, producing a more efficient logical plan before (or instead of) detailed cost-based search.
+Selection and projection pushdown reduce intermediate relation sizes, making execution faster without changing the final result.
+
+**Extra explanation:** In a query tree, moving selection below a join is valid when the selection refers only to attributes of one side and does not depend on the join result. Projection pushdown must keep every attribute needed by later joins, selections, and the final output.
+
+---
+
+## Q3) What is Big Data? Explain the five Vs of Big Data and compare it with relational databases. (5–8 marks)
+
+### Big Data
+Big Data refers to datasets whose size, speed of generation, and variety exceed the practical capacity of traditional relational systems, requiring distributed storage and processing.
+
+### Five Vs
+1. **Volume:** huge amount of data (TB–PB).
+2. **Velocity:** fast generation and processing needs (streams, logs).
+3. **Variety:** structured, semi-structured, and unstructured data.
+4. **Veracity:** quality, trustworthiness, and uncertainty of data.
+5. **Value:** useful insight or business benefit extracted from data.
+
+### Comparison with relational databases
+| Aspect | Big Data systems | Relational databases |
+|---|---|---|
+| Scale | Distributed, horizontal | Often vertical Traditionally |
+| Schema | Flexible/schema-on-read | Fixed/schema-on-write |
+| Data types | Structured + semi/unstructured | Mostly structured |
+| Consistency | Often eventual/tunable | Strong ACID traditional |
+| Workload | Analytics and streaming | OLTP and SQL reporting |
+
+### Conclusion
+Big Data extends beyond traditional RDBMS scale and variety; the five Vs summarize its defining challenges.
+
+**Extra explanation:** For the five Vs, give one example each: volume (petabytes of logs), velocity (streaming clicks), variety (text, images, JSON), veracity (biased or noisy data), and value (useful predictions). This is safer than only listing the terms.
+
+---
+
+## Q4) Explain ISAM and how indexing improves record retrieval. (5–8 marks)
+
+### ISAM
+**Indexed Sequential Access Method (ISAM)** stores records in key order and builds a static multi-level index (main index, track/cylinder indexes, etc.). It also has an overflow area for later insertions.
+
+### Working
+To find a key, search the top index to narrow to a lower-level index, then to a data block, and finally search within that block. This avoids scanning every record/block.
+
+### Benefits
+- Fast equality and range retrieval by key.
+- Supports both sequential processing in key order and indexed direct access.
+- Simple structure suitable for mostly static files.
+
+### Limitations
+- Static index; many inserts cause overflow chains and performance degradation.
+- B+ trees are dynamic alternatives for frequently updated files.
+
+### Conclusion
+ISAM improves efficiency by reducing the search space from the whole file to one index path and then one data block.
+
+**Extra explanation:** ISAM uses a static hierarchy of indexes and an overflow area. It is efficient mainly for files that are loaded once and rarely modified. Dynamic structures such as B+ trees are preferred when frequent inserts and deletes occur.
+
+---
+
+## Q5) Explain NoSQL databases and compare them with relational databases. Explain document and graph databases. (5–8 marks)
+
+### NoSQL
+NoSQL databases are non-relational stores built for flexible schemas, horizontal scaling, and diverse data models. Some trade strict ACID guarantees for availability or performance, though consistency behavior varies by product.
+
+### Comparison
+| Aspect | NoSQL | Relational |
+|---|---|---|
+| Schema | Flexible/dynamic | Fixed tables |
+| Scaling | Horizontal/distributed | Traditional vertical |
+| Joins | Often avoided or model-specific | SQL joins natural |
+| Consistency | Often tunable/eventual | Strong ACID traditional |
+| Best for | Web scale, big data, flexible records | Structured OLTP and complex queries |
+
+### Document database
+Stores self-describing documents, often JSON/BSON, with nested structures. Example: MongoDB document with fields `name`, `address`, `skills[]`. Good for content/catalogs with varying fields.
+
+### Graph database
+Stores nodes, edges (relationships), and properties. Traversals are efficient for connected data. Example: `(Person)-[:FRIEND_OF]->(Person)`; used in social networks, recommendations, and fraud detection.
+
+### Conclusion
+NoSQL is a family of models rather than one technology; document stores fit nested flexible records, and graph stores fit relationship-heavy data.
+
+**Extra explanation:** NoSQL answers should avoid saying that all NoSQL systems are inconsistent or schemaless in an absolute sense. Say that many systems trade strict relational features for flexible design and horizontal scale, and that consistency behavior varies by product and configuration.
