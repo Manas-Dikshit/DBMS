@@ -113,7 +113,7 @@ LEFT JOIN Department d
 ON e.eno = d.hod AND d.dno = (SELECT dno FROM Project WHERE pname != 'Project-1');
 ```
 Let `P1 = \pi_{dno}(\sigma_{\text{pname} \neq 'Project-1'}(\text{Project}))` (or the scalar/set form as used in course; if subquery returns single value in practice, note assumption). A standard RA form using left outer join operator:
-\( \pi_{\text{e.eno, e.ename, d.dname}}\left(\text{Employee}\; e \mathop{\Leftarrow\!\Join}_{\text{e.eno}=d.\text{hod}\ \land\ d.\text{dno}\in P1} \text{Department}\; d\right) \)  
+ \pi_{\text{e.eno, e.ename, d.dname}}\left(\text{Employee}\; e \mathop{\Leftarrow\!\Join}_{\text{e.eno}=d.\text{hod}\ ∧\ d.\text{dno}∈ P1} \text{Department}\; d\right)   
 (If your syllabus expects a specific notation for anti/selection inside join, write: compute `D2 = Department ⋈ (dno in π_{dno}(σ_{pname!='Project-1'}(Project)))` conceptually then left join Employee on `eno=hod`; examiners usually accept the left join form above with the ON condition clarified.)
 
 **Safer exam form (state assumption):** Assume the subquery returns the set of `dno` values for projects not named 'Project-1':  
@@ -128,11 +128,11 @@ INNER JOIN Dependent d ON e.eno = d.eno
 AND d.dno = (SELECT dno FROM Department WHERE dname = 'Research-1');
 ```
 Let the subquery give `dno0 = \pi_{dno}(\sigma_{\text{dname}='Research-1'}(\text{Department}))`. TRC:
-\( \{ t.\text{eno}, t.\text{ename}, u.\text{name} \mid t \in \text{Employee} \land u \in \text{Dependent} \land t.\text{eno}=u.\text{eno} \land u.\text{dno}=dno0 \} \)  
+ \{ t.\text{eno}, t.\text{ename}, u.\text{name} \mid t ∈ \text{Employee} ∧ u ∈ \text{Dependent} ∧ t.\text{eno}=u.\text{eno} ∧ u.\text{dno}=dno0 \}   
 or with existential form:
-\( \{ \langle eeno, ename, dnameDep \rangle \mid \exists e\in\text{Employee}\exists d\in\text{Dependent}\exists dep\in\text{Department}(e.\text{eno}=d.\text{eno}\land d.\text{eno}=e.\text{eno}? )\ldots\} \) — better write clearly:
-\( \{ t \mid t \in \text{Employee} \land \exists s \in \text{Dependent}\,(\,s.\text{eno}=t.\text{eno}\land s.\text{dno}=\text{(result of subquery)}\,)\} \) projected to (eno,ename,name). A standard answer:
-\( \{ \langle e.\text{eno}, e.\text{ename}, d.\text{name}\rangle \mid e\in\text{Employee}\land d\in\text{Dependent}\land e.\text{eno}=d.\text{eno}\land \exists x\in\text{Department}(x.\text{dname}='Research-1'\land d.\text{dno}=x.\text{dno})\}. \)
+ \{ ⟨ eeno, ename, dnameDep ⟩ \mid ∃ e∈\text{Employee}∃ d∈\text{Dependent}∃ dep∈\text{Department}(e.\text{eno}=d.\text{eno}∧ d.\text{eno}=e.\text{eno}? )\ldots\}  — better write clearly:
+ \{ t \mid t ∈ \text{Employee} ∧ ∃ s ∈ \text{Dependent}\,(\,s.\text{eno}=t.\text{eno}∧ s.\text{dno}=\text{(result of subquery)}\,)\}  projected to (eno,ename,name). A standard answer:
+ \{ ⟨ e.\text{eno}, e.\text{ename}, d.\text{name}⟩ \mid e∈\text{Employee}∧ d∈\text{Dependent}∧ e.\text{eno}=d.\text{eno}∧ ∃ x∈\text{Department}(x.\text{dname}='Research-1'∧ d.\text{dno}=x.\text{dno})\}. 
 
 #### (3) Relational Algebra to SQL
 “Given: A ← π(eno, ename, dname, age)(Employee ⋈ Department); B ← π(dname, pdno, allocation, pname)(Department ⋈ Project); Find the SQL equivalent of the given result expression.” (join predicates/result expression to be read carefully from original; the user text notes this.)  
@@ -161,10 +161,10 @@ ON A.dname = B.dname;
 
 **Answer:**
 
-1. **Projection (π):** Selects specified columns from a relation and removes duplicate tuples. Example: \( \pi_{\text{Name,Dept}}(\text{EMP}) \). **Generalized projection** allows expressions: \( \pi_{\text{ID, Salary*12}}(\text{EMP}) \).
-2. **Semi Join (⋉):** \( R \ltimes_\theta S \) returns tuples of R that have **at least one** match in S under condition θ; result attributes are only from R. Useful in distributed queries. Example: students who have taken some course.
-3. **Left Outer Join (⟕):** \( R \mathop{\Leftarrow\!\Join}_\theta S \) returns all tuples of R plus matched tuples of S; where no match, S attributes are **NULL**. Example: all employees and their department (NULL if none).
-4. **Group-By / Aggregation (𝒢):** Groups tuples by grouping attributes and applies aggregate functions (SUM, AVG, COUNT, MIN, MAX). Example: \( {}_{\text{Dept}}\mathcal{G}_{\text{COUNT(Eid)},\text{AVG(Salary)}}(\text{EMP}) \) gives count and average salary per department.
+1. **Projection (π):** Selects specified columns from a relation and removes duplicate tuples. Example:  \pi_{\text{Name,Dept}}(\text{EMP}) . **Generalized projection** allows expressions:  \pi_{\text{ID, Salary*12}}(\text{EMP}) .
+2. **Semi Join (⋉):**  R \ltimes_\theta S  returns tuples of R that have **at least one** match in S under condition θ; result attributes are only from R. Useful in distributed queries. Example: students who have taken some course.
+3. **Left Outer Join (⟕):**  R \mathop{\Leftarrow\!\Join}_\theta S  returns all tuples of R plus matched tuples of S; where no match, S attributes are **NULL**. Example: all employees and their department (NULL if none).
+4. **Group-By / Aggregation (𝒢):** Groups tuples by grouping attributes and applies aggregate functions (SUM, AVG, COUNT, MIN, MAX). Example:  {}_{\text{Dept}}\mathcal{G}_{\text{COUNT(Eid)},\text{AVG(Salary)}}(\text{EMP})  gives count and average salary per department.
 
 
 
@@ -195,29 +195,29 @@ ON A.dname = B.dname;
 ---
 
 ### Q5(b) — 5 Marks
-**What is a Functional Dependency? Find the minimal set of FDs / Minimum Cover for:** \( F=\{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow AC,\ D\rightarrow E\} \)
+**What is a Functional Dependency? Find the minimal set of FDs / Minimum Cover for:**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} 
 
 **Answer:**  
 A **functional dependency** `X → Y` holds if for any two tuples with the same X values, the Y values are the same. It is used to identify keys and for normalization.
 
-**Find minimal cover of** \( F=\{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow AC,\ D\rightarrow E\} \).
+**Find minimal cover of**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} .
 
 **Step 1: RHS to single attributes.**  
 `A→B` ok. `AB→C` ok. `D→AC` becomes `D→A, D→C`. `D→E` ok.  
-So set: \( \{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow A,\ D\rightarrow C,\ D\rightarrow E\} \).
+So set:  \{A→ B,\ AB→ C,\ D→ A,\ D→ C,\ D→ E\} .
 
 **Step 2: LHS reduction (extraneous attributes).**  
-Check `AB→C`: compute closure of A under current F without changing this FD first: \( A^+ = \{A,B\} \) (using A→B). No C, so B not extraneous from A-side alone? Check removing B: is C in \( A^+ \)? No. Try removing A? is C in \( B^+ = \{B\} \)? No. So `AB→C` cannot be reduced.  
+Check `AB→C`: compute closure of A under current F without changing this FD first:  A^+ = \{A,B\}  (using A→B). No C, so B not extraneous from A-side alone? Check removing B: is C in  A^+ ? No. Try removing A? is C in  B^+ = \{B\} ? No. So `AB→C` cannot be reduced.  
 Others: single-attribute LHS, nothing to remove.
 
 **Step 3: Remove redundant FDs.**  
-- Check `A→B`: remove it, closure of A under \( \{AB\rightarrow C,\ D\rightarrow A,\ D\rightarrow C,\ D\rightarrow E\} \) is \( \{A\} \)—cannot get B. **Keep.**  
-- Check `AB→C`: remove it, use others: \( (AB)^+ \): start {A,B}; A→B gives {A,B}; D→A gives no (no D). No C from others? `D→C` needs D. So no. **Keep.** (Note: C can also come via D→A? no, gives A not C; D→C gives C if D known.) But from AB alone not derivable. **Keep.**  
-- Check `D→A`: remove it, \( D^+ \) under \( \{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow C,\ D\rightarrow E\} \): {D}; no A→ gives A? no. So cannot get A. **Keep.**  
-- Check `D→C`: remove it, \( D^+ \): {D}→ gives A? `D→A` gives {D,A}; then A→B gives {D,A,B}; then AB→C gives {D,A,B,C} so C is obtained. **Redundant.** Remove `D→C`.  
-- Check `D→E`: remove it, \( D^+ \) under remaining \( \{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow A\} \): {D,A,B,C} — no E. **Keep.**
+- Check `A→B`: remove it, closure of A under  \{AB→ C,\ D→ A,\ D→ C,\ D→ E\}  is  \{A\} —cannot get B. **Keep.**  
+- Check `AB→C`: remove it, use others:  (AB)^+ : start {A,B}; A→B gives {A,B}; D→A gives no (no D). No C from others? `D→C` needs D. So no. **Keep.** (Note: C can also come via D→A? no, gives A not C; D→C gives C if D known.) But from AB alone not derivable. **Keep.**  
+- Check `D→A`: remove it,  D^+  under  \{A→ B,\ AB→ C,\ D→ C,\ D→ E\} : {D}; no A→ gives A? no. So cannot get A. **Keep.**  
+- Check `D→C`: remove it,  D^+ : {D}→ gives A? `D→A` gives {D,A}; then A→B gives {D,A,B}; then AB→C gives {D,A,B,C} so C is obtained. **Redundant.** Remove `D→C`.  
+- Check `D→E`: remove it,  D^+  under remaining  \{A→ B,\ AB→ C,\ D→ A\} : {D,A,B,C} — no E. **Keep.**
 
-**Resulting set:** \( \{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow A,\ D\rightarrow E\} \).
+**Resulting set:**  \{A→ B,\ AB→ C,\ D→ A,\ D→ E\} .
 
 Optionally verify quickly: all single RHS, no extraneous LHS, no redundant FDs. **Minimal cover = {A→B, AB→C, D→A, D→E}.**
 
@@ -372,7 +372,7 @@ AND locates_in.city = lives.city;
 Schema: `works(personname,companyname,salary); lives(personname,street,city); locates_in(companyname,city);`
 
 **Answer:**
-Original (conceptual RA): \( \pi_{\text{person\_name}}(\sigma_{\text{w.personname=l.personname}\land\text{w.companyname=li.companyname}\land\text{li.city=l.city}}(\text{works }w \times \text{ lives }l \times \text{ locates\_in }li)) \)
+Original (conceptual RA):  \pi_{\text{person\_name}}(\sigma_{\text{w.personname=l.personname}∧\text{w.companyname=li.companyname}∧\text{li.city=l.city}}(\text{works }w \times \text{ lives }l \times \text{ locates\_in }li)) 
 
 **Heuristic steps:**
 1. **Break AND into cascaded selections / push selections down early.** Conditions: join on names/company and `li.city = l.city`. No selection filter given except joins, but we can still push joins early? Or do selections first if any. Here only join conditions.
@@ -380,15 +380,15 @@ Original (conceptual RA): \( \pi_{\text{person\_name}}(\sigma_{\text{w.personnam
 3. **Push projection early:** project needed attributes early to reduce width: from works need `personname,companyname`; from lives need `personname,city`; from locates_in need `companyname,city`.
 
 **Optimized steps (tree-like description):**
-- \( T1 = \pi_{\text{personname,companyname}}(\text{works}) \)
-- \( T2 = \pi_{\text{personname,city}}(\text{lives}) \)
-- \( T3 = \pi_{\text{companyname,city}}(\text{locates\_in}) \)
-- \( T4 = T1 \bowtie_{\text{personname}} T2 \) (gives personname,companyname,city)
-- \( T5 = T4 \bowtie_{\text{companyname,city}} T3 \) (matches company location city with person city)
-- Final: \( \pi_{\text{personname}}(T5) \)
+-  T1 = \pi_{\text{personname,companyname}}(\text{works}) 
+-  T2 = \pi_{\text{personname,city}}(\text{lives}) 
+-  T3 = \pi_{\text{companyname,city}}(\text{locates\_in}) 
+-  T4 = T1 ⋈_{\text{personname}} T2  (gives personname,companyname,city)
+-  T5 = T4 ⋈_{\text{companyname,city}} T3  (matches company location city with person city)
+- Final:  \pi_{\text{personname}}(T5) 
 
 **Final optimized RA (concise):**
-\( \pi_{\text{w.personname}}\left((\pi_{\text{personname,companyname}}(\text{works}) \bowtie_{\text{personname}} \pi_{\text{personname,city}}(\text{lives})) \bowtie_{\text{companyname,city}} \pi_{\text{companyname,city}}(\text{locates\_in})\right) \)
+ \pi_{\text{w.personname}}\left((\pi_{\text{personname,companyname}}(\text{works}) ⋈_{\text{personname}} \pi_{\text{personname,city}}(\text{lives})) ⋈_{\text{companyname,city}} \pi_{\text{companyname,city}}(\text{locates\_in})\right) 
 
 This applies heuristic rules: early projection, doing joins after reducing attributes (and conceptually forming smaller intermediate results).
 

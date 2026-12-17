@@ -21,15 +21,15 @@
 
 ## Q3. Consider relation EMP(Eid, Dept, Salary). Find the average salary in each department using Relational Algebra. (2 marks)
 Use the **aggregate/grouping** form in relational algebra (as commonly written in exams):  
-\( \mathcal{G}_{\text{Dept},\; \text{AVG}(\text{Salary}) \rightarrow \text{AvgSal}}(\text{EMP}) \)
+ \mathcal{G}_{\text{Dept},\; \text{AVG}(\text{Salary}) → \text{AvgSal}}(\text{EMP}) 
 
-Alternatively in some texts: \( {}_{\text{Dept}}\mathcal{G}_{\text{AVG(Salary)}}(\text{EMP}) \). The standard answer expects grouping by `Dept` with aggregate `AVG(Salary)`.
+Alternatively in some texts:  {}_{\text{Dept}}\mathcal{G}_{\text{AVG(Salary)}}(\text{EMP}) . The standard answer expects grouping by `Dept` with aggregate `AVG(Salary)`.
 
 ---
 
 ## Q4. Relation SALES(Cust, Prod, Qty, Price) stores one row per product purchased in an order. Use generalized projection operator of Relational Algebra to retrieve total revenue (sum of Qty × Price) per customer. (2 marks)
-\( \pi_{\text{Cust},\; \text{SUM}(\text{Qty}\times\text{Price}) \rightarrow \text{Revenue}}(\text{SALES}) \) in generalized projection/aggregation notation, or more explicitly:  
-\( {}_{\text{Cust}}\mathcal{G}_{\text{SUM}(\text{Qty}*\text{Price}) \rightarrow \text{Revenue}}(\text{SALES}) \).
+ \pi_{\text{Cust},\; \text{SUM}(\text{Qty}\times\text{Price}) → \text{Revenue}}(\text{SALES})  in generalized projection/aggregation notation, or more explicitly:  
+ {}_{\text{Cust}}\mathcal{G}_{\text{SUM}(\text{Qty}*\text{Price}) → \text{Revenue}}(\text{SALES}) .
 
 (Exam answer: apply aggregation with expression `Qty*Price` grouped by `Cust` giving `Revenue = SUM(Qty*Price)`.)
 
@@ -37,20 +37,20 @@ Alternatively in some texts: \( {}_{\text{Dept}}\mathcal{G}_{\text{AVG(Salary)}}
 
 ## Q5. A relation R(A, B, C, D) has functional dependencies: A → B, B → C, and A,D → C. Find a candidate key. (2 marks)
 Compute closures:
-- \( A^+ = \{A, B, C\} \neq \{A,B,C,D\} \)
-- \( D^+ = \{D\} \)
-- \( AD^+ = (A^+ \cup D^+)^? \) stepwise: start {A,D}; from A→B get {A,D,B}; from B→C get {A,D,B,C} → now has C; check A,D→C already satisfied. So \( AD^+ = \{A,B,C,D\} \).
-Check minimality: removing A gives \( D^+=\{D\}\neq all\); removing D gives \( A^+=\{A,B,C\}\neq all\).  
+-  A^+ = \{A, B, C\} \neq \{A,B,C,D\} 
+-  D^+ = \{D\} 
+-  AD^+ = (A^+ ∪ D^+)^?  stepwise: start {A,D}; from A→B get {A,D,B}; from B→C get {A,D,B,C} → now has C; check A,D→C already satisfied. So  AD^+ = \{A,B,C,D\} .
+Check minimality: removing A gives  D^+=\{D\}\neq all; removing D gives  A^+=\{A,B,C\}\neq all.  
 **Candidate key = {A, D}.**
 
 ---
 
 ## Q6. In a relation R(P, Q, R, S) with functional dependencies: P → Q, Q → R, and (P, R) → S, find the closure of (P), i.e. P⁺. (2 marks)
-\( P^+ = \{P\} \) (start).  
-P → Q ⇒ \( P^+ = \{P,Q\} \).  
-Q → R ⇒ \( P^+ = \{P,Q,R\} \).  
-(P,R) → S: now {P,R} ⊆ \( P^+ \) ⇒ add S ⇒ \( P^+ = \{P,Q,R,S\} \).  
-**Thus \( P^+ = \{P,Q,R,S\} \) (P is a candidate key).**
+ P^+ = \{P\}  (start).  
+P → Q ⇒  P^+ = \{P,Q\} .  
+Q → R ⇒  P^+ = \{P,Q,R\} .  
+(P,R) → S: now {P,R} ⊆  P^+  ⇒ add S ⇒  P^+ = \{P,Q,R,S\} .  
+**Thus  P^+ = \{P,Q,R,S\}  (P is a candidate key).**
 
 ---
 
@@ -61,7 +61,7 @@ Q → R ⇒ \( P^+ = \{P,Q,R\} \).
 
 ## Q8. Draw Query Tree of the following Relational Algebra statement: (2 marks)
 Given:
-\( \sigma_{\text{project.start\_date} > '11-09-2010'}\left(\pi_{\text{pname,dno,allocation,pname}}(\text{Department} \bowtie_{\text{dno=pdno}} \text{Project})\right) \)
+ \sigma_{\text{project.start\_date} > '11-09-2010'}\left(\pi_{\text{pname,dno,allocation,pname}}(\text{Department} ⋈_{\text{dno=pdno}} \text{Project})\right) 
 
 **Query tree (text/ASCII):**
 ```

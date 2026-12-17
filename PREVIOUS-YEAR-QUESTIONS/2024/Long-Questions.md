@@ -142,9 +142,9 @@ ORDER BY AvgSal DESC;
 
 **Answer:**  
 **Step 1: Find candidate key(s).** Try to find closure of attributes not determined easily. Compute stepwise:
-- \( A^+ = \{A,B\} \)
-- \( C^+ = \{C\}, AC^+ = \{A,B,C,D,E,F,G,H\} \) (from A→B, AC→DEFGH) ⇒ **{A,C} is a candidate key** (closure gives all attributes).
-Check others: \( F^+=\{F,G\}, FC^+=\{F,G,C,H\}? Or better use FDs: FC gives C,F → from F→G get G, from FC→H get H, from AC? need A,D,E… Or easier use {A,C}^+ gives all. Also try {F,C,D}: \( (FCD)^+=\{F,C,D,A,E\}? from FCD→AE get A,E; A gives B => {A,B,C,D,E,F}; F gives G => {A,B,C,D,E,F,G}; AC gives rest? but we have A,B,C,D,E,F,G now check if H: from FC→H? we have F,C => H gives {A,B,C,D,E,F,G,H}. Yes! So \( (F,C,D)^+ \) includes A,B,E,G,H => all attributes. **{F,C,D} is also a candidate key?** Check minimality: remove F? \( (C,D)^+=\{C,D\}\) no. remove C? \( (F,D)^+=\{F,D,G\}\)? F→G gives G, D alone gives nothing except closure start {F,D} => {F,D,G} no. remove D? \( (F,C)^+=\{F,C,G,H\}\) no. So yes **{F,C,D} is a candidate key** (also check {H,C,D}? compute quickly: HCD gives H,C,D → HCD→AEFG gives A,E,F,G => {A,C,D,E,F,G,H}, A gives B => all. Yes {H,C,D} is candidate key too.) But key point: candidate keys include {A,C}, {F,C,D}, {H,C,D} etc., prime attributes are those in any candidate key: {A,C,F,D,H?} check H: in {H,C,D} yes prime. So primes {A,C,D,F,H}, non-prime {B,E,G}.
+-  A^+ = \{A,B\} 
+-  C^+ = \{C\}, AC^+ = \{A,B,C,D,E,F,G,H\}  (from A→B, AC→DEFGH) ⇒ **{A,C} is a candidate key** (closure gives all attributes).
+Check others:  F^+=\{F,G\}, FC^+=\{F,G,C,H\}? Or better use FDs: FC gives C,F → from F→G get G, from FC→H get H, from AC? need A,D,E… Or easier use {A,C}^+ gives all. Also try {F,C,D}:  (FCD)^+=\{F,C,D,A,E\}? from FCD→AE get A,E; A gives B => {A,B,C,D,E,F}; F gives G => {A,B,C,D,E,F,G}; AC gives rest? but we have A,B,C,D,E,F,G now check if H: from FC→H? we have F,C => H gives {A,B,C,D,E,F,G,H}. Yes! So  (F,C,D)^+  includes A,B,E,G,H => all attributes. **{F,C,D} is also a candidate key?** Check minimality: remove F?  (C,D)^+=\{C,D\} no. remove C?  (F,D)^+=\{F,D,G\}? F→G gives G, D alone gives nothing except closure start {F,D} => {F,D,G} no. remove D?  (F,C)^+=\{F,C,G,H\} no. So yes **{F,C,D} is a candidate key** (also check {H,C,D}? compute quickly: HCD gives H,C,D → HCD→AEFG gives A,E,F,G => {A,C,D,E,F,G,H}, A gives B => all. Yes {H,C,D} is candidate key too.) But key point: candidate keys include {A,C}, {F,C,D}, {H,C,D} etc., prime attributes are those in any candidate key: {A,C,F,D,H?} check H: in {H,C,D} yes prime. So primes {A,C,D,F,H}, non-prime {B,E,G}.
 
 But the question says “Normalize the above relation. Assume that the relation is in 1NF.” A full normalization to BCNF/3NF stepwise is long; a standard approach:
 - **1NF:** assumed.
@@ -289,22 +289,22 @@ If you share the transcribed schedules (e.g., `r1(A), w2(A), ...`), I can solve 
 
 ### Q8(a) — 5 Marks
 **Optimize the following SQL based on Heuristic Query Optimization Technique:**
-\( \pi_{Pnumber,Dnum,Lname,Address,Bdate}\left((\sigma_{Plocation='Stafford'}(PROJECT)) \bowtie_{Dnum=Dnumber}(DEPARTMENT) \bowtie_{Mgr\_ssn=Ssn}(EMPLOYEE)\right) \)
+ \pi_{Pnumber,Dnum,Lname,Address,Bdate}\left((\sigma_{Plocation='Stafford'}(PROJECT)) ⋈_{Dnum=Dnumber}(DEPARTMENT) ⋈_{Mgr\_ssn=Ssn}(EMPLOYEE)\right) 
 
 **Answer:**  
 **Given expression (initial):** Select from PROJECT filtered by Plocation='Stafford', join with DEPARTMENT on Dnum=Dnumber, join with EMPLOYEE on Mgr_ssn=Ssn, then project those 5 attributes.
 
 **Heuristic steps:**
-1. **Push selection down:** \( \sigma_{Plocation='Stafford'} \) is on PROJECT → apply it to PROJECT first: \( \sigma_{Plocation='Stafford'}(PROJECT) \) gives small set (only Stafford projects).
+1. **Push selection down:**  \sigma_{Plocation='Stafford'}  is on PROJECT → apply it to PROJECT first:  \sigma_{Plocation='Stafford'}(PROJECT)  gives small set (only Stafford projects).
 2. **Perform joins early on reduced relations:** join the filtered PROJECT with DEPARTMENT on `Dnum = Dnumber` (now only relevant departments). Then join result with EMPLOYEE on `Mgr_ssn = Ssn`.
-3. **Push projection down:** project only needed attributes at each step to reduce intermediate size: from PROJECT need `Pnumber,Dnum,Plocation?` no need Plocation after filter but keep `Pnumber,Dnum`; from DEPARTMENT need `Dnum,Dnumber,Mgr_ssn?` need `Dnum,Dnumber` for join and? result needs `Dnum` and joins give manager — need `Mgr_ssn` to join EMPLOYEE and? result needs `Lname,Address,Bdate` from EMPLOYEE (and `Pnumber,Dnum` from others). So push projections: \( \pi_{Pnumber,Dnum}( \sigma_{Plocation='Stafford'}(PROJECT)) \), \( \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) \), \( \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) \).
+3. **Push projection down:** project only needed attributes at each step to reduce intermediate size: from PROJECT need `Pnumber,Dnum,Plocation?` no need Plocation after filter but keep `Pnumber,Dnum`; from DEPARTMENT need `Dnum,Dnumber,Mgr_ssn?` need `Dnum,Dnumber` for join and? result needs `Dnum` and joins give manager — need `Mgr_ssn` to join EMPLOYEE and? result needs `Lname,Address,Bdate` from EMPLOYEE (and `Pnumber,Dnum` from others). So push projections:  \pi_{Pnumber,Dnum}( \sigma_{Plocation='Stafford'}(PROJECT)) ,  \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) ,  \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) .
 
 **Optimized tree (conceptual):**
-- \( R1 = \pi_{Pnumber,Dnum}(\sigma_{Plocation='Stafford'}(PROJECT)) \)
-- \( R2 = \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) \)
-- \( R3 = R1 \bowtie_{Dnum=Dnumber} R2 \)
-- \( R4 = \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) \)
-- \( Result = \pi_{Pnumber,Dnum,Lname,Address,Bdate}(R3 \bowtie_{Mgr\_ssn=Ssn} R4) \)
+-  R1 = \pi_{Pnumber,Dnum}(\sigma_{Plocation='Stafford'}(PROJECT)) 
+-  R2 = \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) 
+-  R3 = R1 ⋈_{Dnum=Dnumber} R2 
+-  R4 = \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) 
+-  Result = \pi_{Pnumber,Dnum,Lname,Address,Bdate}(R3 ⋈_{Mgr\_ssn=Ssn} R4) 
 
 This applies: selection pushdown, early projection, join order after reduction (stafford projects first).
 

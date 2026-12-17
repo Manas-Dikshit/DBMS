@@ -12,7 +12,7 @@ A **functional dependency**  X → Y  holds on relation  R  if for every valid i
 
 **Types of dependencies:**
 - **Trivial FD:**  X → Y  where  Y ⊆ X . It always holds and carries no information, e.g., `RollNo, Name → RollNo`.
-- **Non-trivial FD:**  X → Y  where  Y \not⊆ X , e.g., `RollNo → Name`. These are the dependencies that matter in design.
+- **Non-trivial FD:**  X → Y  where  Y ⊈ X , e.g., `RollNo → Name`. These are the dependencies that matter in design.
 - **Fully functional dependency:**  Y  depends on the whole of a composite key  X , not on any part of it.
 - **Partial dependency:**  Y  depends on only a proper subset of a composite key; this violates 2NF.
 - **Transitive dependency:**  X → Y  and  Y → Z  imply  X → Z ; this violates 3NF when  Z  is non-prime.

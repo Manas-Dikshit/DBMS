@@ -116,10 +116,10 @@ flowchart TB
 **Answer:**  
 **Relational algebra** is a **procedural** query language: operations take relations as input and produce relations as output (closure property).
 
-1. **Selection (σ):** Chooses tuples satisfying a condition. \( \sigma_{\text{Salary}>50000}(\text{EMP}) \).
-2. **Generalized projection (π):** Projects attributes and allows expressions. \( \pi_{\text{EID, Salary*12 AS Annual}}(\text{EMP}) \).
-3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns. \( \text{EMP} \bowtie \text{DEPT} \) joins on common attribute name(s) like DeptID.
-4. **Rename (ρ):** Renames relation and/or attributes. \( \rho_{E(\text{ID},\text{Name})}(\text{EMP}) \) or \( \rho_{S}(\text{EMP}) \).
+1. **Selection (σ):** Chooses tuples satisfying a condition.  \sigma_{\text{Salary}>50000}(\text{EMP}) .
+2. **Generalized projection (π):** Projects attributes and allows expressions.  \pi_{\text{EID, Salary*12 AS Annual}}(\text{EMP}) .
+3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns.  \text{EMP} ⋈ \text{DEPT}  joins on common attribute name(s) like DeptID.
+4. **Rename (ρ):** Renames relation and/or attributes.  \rho_{E(\text{ID},\text{Name})}(\text{EMP})  or  \rho_{S}(\text{EMP}) .
 
 
 
@@ -131,7 +131,7 @@ flowchart TB
 **Given REL(P,Q,R,S,T,U,V,W,X), FD = {PQ→R, QS→TU, PS→VW, P→X}. Determine maximum normal form (assume no multivalued attributes). Normalize step-by-step to highest NF.**
 
 **Answer:**  
-**Keys:** Find closure of PQ: \( (PQ)^+ = \{P,Q,R\} \) (PQ→R). Need S,T,U,V,W,X? From QS need S; from PS need S. Try P,Q,S: \( (PQS)^+ = \{P,Q,S,R,T,U,V,W,X\} \) using PQ→R, QS→TU, PS→VW, P→X. Yes. Minimal? Try removing Q: \( (PS)^+ = \{P,S,V,W,X\} \) no. Removing S: \( (PQ)^+ \) missing S,T,U,V,W,X. So **candidate key {P,Q,S}** (prime: P,Q,S).
+**Keys:** Find closure of PQ:  (PQ)^+ = \{P,Q,R\}  (PQ→R). Need S,T,U,V,W,X? From QS need S; from PS need S. Try P,Q,S:  (PQS)^+ = \{P,Q,S,R,T,U,V,W,X\}  using PQ→R, QS→TU, PS→VW, P→X. Yes. Minimal? Try removing Q:  (PS)^+ = \{P,S,V,W,X\}  no. Removing S:  (PQ)^+  missing S,T,U,V,W,X. So **candidate key {P,Q,S}** (prime: P,Q,S).
 
 **FDs summary:** PQ→R (ok if PQ determines R; PQ is subset related to key), QS→TU (QS part of key context? QS is part of {P,Q,S} not superkey alone but in combination; violates BCNF/3NF style?), PS→VW, P→X. Check each:
 - PQ→R: LHS not superkey? {P,Q}^+ gives {P,Q,R,X} not all ⇒ not superkey, and R not prime? R not in {P,Q,S} ⇒ violates BCNF (and 3NF unless RHS prime). So not in BCNF.
@@ -160,7 +160,7 @@ So **1NF only** (or at most violating up to BCNF strongly). **Maximum NF is 1NF*
 ---
 
 ### Q5(b) — 5 Marks
-**Find the minimal set of FDs / Minimum Cover for:** \( F=\{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow AC,\ D\rightarrow E\} \)
+**Find the minimal set of FDs / Minimum Cover for:**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} 
 
 **Answer:** Same as 2025 Q5(b):  
 Step 1: RHS single ⇒ {A→B, AB→C, D→A, D→C, D→E}.  

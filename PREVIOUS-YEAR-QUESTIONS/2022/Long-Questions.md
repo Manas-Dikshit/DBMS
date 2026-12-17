@@ -107,7 +107,7 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 ---
 
 ### Q5(b) — 5 Marks
-**Find the minimal set of FDs / Minimum Cover for:** \( F=\{A\rightarrow B,\ AB\rightarrow C,\ D\rightarrow AC,\ D\rightarrow E\} \). (same as 2023/2025 Q5b)
+**Find the minimal set of FDs / Minimum Cover for:**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} . (same as 2023/2025 Q5b)
 
 **Answer:** Minimal cover is **{A→B, AB→C, D→A, D→E}** (steps: RHS split gives D→A,D→C; D→C redundant via D→A→B→AB gives C).
 

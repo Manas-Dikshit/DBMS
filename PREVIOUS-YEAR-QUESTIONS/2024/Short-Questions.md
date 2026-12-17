@@ -21,7 +21,7 @@
 ---
 
 ## Q3. Convert the following Relational Algebra statement to SQL statements: (2 marks)
-\( Result \leftarrow \pi_{eno,dno,ename,dname,age}(Employee \bowtie_{eno=dno} Department) \)
+ Result \leftarrow \pi_{eno,dno,ename,dname,age}(Employee ⋈_{eno=dno} Department) 
 
 **SQL:**
 ```sql
@@ -56,7 +56,7 @@ A schedule is **conflict serializable** if it can be transformed into some **ser
 ---
 
 ## Q8. Draw the Query Tree of the following Relational Algebra statement: (2 marks)
-\( \sigma_{\text{project.start\_date}>'11-09-2010'}\left(\pi_{\text{dname,pdno,allocation,pname}}(Department \bowtie_{\text{dno=pdno}} Project)\right) \)
+ \sigma_{\text{project.start\_date}>'11-09-2010'}\left(\pi_{\text{dname,pdno,allocation,pname}}(Department ⋈_{\text{dno=pdno}} Project)\right) 
 
 **Query tree (ASCII):**
 ```
