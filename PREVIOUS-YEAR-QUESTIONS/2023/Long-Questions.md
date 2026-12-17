@@ -116,10 +116,10 @@ flowchart TB
 **Answer:**  
 **Relational algebra** is a **procedural** query language: operations take relations as input and produce relations as output (closure property).
 
-1. **Selection (σ):** Chooses tuples satisfying a condition.  \sigma_{\text{Salary}>50000}(\text{EMP}) .
-2. **Generalized projection (π):** Projects attributes and allows expressions.  \pi_{\text{EID, Salary*12 AS Annual}}(\text{EMP}) .
-3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns.  \text{EMP} ⋈ \text{DEPT}  joins on common attribute name(s) like DeptID.
-4. **Rename (ρ):** Renames relation and/or attributes.  \rho_{E(\text{ID},\text{Name})}(\text{EMP})  or  \rho_{S}(\text{EMP}) .
+1. **Selection (σ):** Chooses tuples satisfying a condition.  σ_{Salary}>50000}(EMP}) .
+2. **Generalized projection (π):** Projects attributes and allows expressions.  π_{EID, Salary*12 AS Annual}}(EMP}) .
+3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns.  EMP} ⋈ DEPT}  joins on common attribute name(s) like DeptID.
+4. **Rename (ρ):** Renames relation and/or attributes.  ρ_{E(ID},Name})}(EMP})  or  ρ_{S}(EMP}) .
 
 
 

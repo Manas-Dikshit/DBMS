@@ -112,8 +112,8 @@ FROM Employee e
 LEFT JOIN Department d
 ON e.eno = d.hod AND d.dno = (SELECT dno FROM Project WHERE pname != 'Project-1');
 ```
-Let `P1 = \pi_{dno}(\sigma_{\text{pname} \neq 'Project-1'}(\text{Project}))` (or the scalar/set form as used in course; if subquery returns single value in practice, note assumption). A standard RA form using left outer join operator:
- \pi_{\text{e.eno, e.ename, d.dname}}\left(\text{Employee}\; e \mathop{\Leftarrow\!\Join}_{\text{e.eno}=d.\text{hod}\ ∧\ d.\text{dno}∈ P1} \text{Department}\; d\right)   
+Let `P1 = π_{dno}(σ_{pname} ≠ 'Project-1'}(Project}))` (or the scalar/set form as used in course; if subquery returns single value in practice, note assumption). A standard RA form using left outer join operator:
+ π_{e.eno, e.ename, d.dname}}(Employee}\; e {⇐\!⋈}_{e.eno}=d.hod}\ ∧\ d.dno}∈ P1} Department}\; d)   
 (If your syllabus expects a specific notation for anti/selection inside join, write: compute `D2 = Department ⋈ (dno in π_{dno}(σ_{pname!='Project-1'}(Project)))` conceptually then left join Employee on `eno=hod`; examiners usually accept the left join form above with the ON condition clarified.)
 
 **Safer exam form (state assumption):** Assume the subquery returns the set of `dno` values for projects not named 'Project-1':  
@@ -127,12 +127,12 @@ FROM Employee e
 INNER JOIN Dependent d ON e.eno = d.eno
 AND d.dno = (SELECT dno FROM Department WHERE dname = 'Research-1');
 ```
-Let the subquery give `dno0 = \pi_{dno}(\sigma_{\text{dname}='Research-1'}(\text{Department}))`. TRC:
- \{ t.\text{eno}, t.\text{ename}, u.\text{name} \mid t ∈ \text{Employee} ∧ u ∈ \text{Dependent} ∧ t.\text{eno}=u.\text{eno} ∧ u.\text{dno}=dno0 \}   
+Let the subquery give `dno0 = π_{dno}(σ_{dname}='Research-1'}(Department}))`. TRC:
+ \{ t.eno}, t.ename}, u.name} | t ∈ Employee} ∧ u ∈ Dependent} ∧ t.eno}=u.eno} ∧ u.dno}=dno0 \}   
 or with existential form:
- \{ ⟨ eeno, ename, dnameDep ⟩ \mid ∃ e∈\text{Employee}∃ d∈\text{Dependent}∃ dep∈\text{Department}(e.\text{eno}=d.\text{eno}∧ d.\text{eno}=e.\text{eno}? )\ldots\}  — better write clearly:
- \{ t \mid t ∈ \text{Employee} ∧ ∃ s ∈ \text{Dependent}\,(\,s.\text{eno}=t.\text{eno}∧ s.\text{dno}=\text{(result of subquery)}\,)\}  projected to (eno,ename,name). A standard answer:
- \{ ⟨ e.\text{eno}, e.\text{ename}, d.\text{name}⟩ \mid e∈\text{Employee}∧ d∈\text{Dependent}∧ e.\text{eno}=d.\text{eno}∧ ∃ x∈\text{Department}(x.\text{dname}='Research-1'∧ d.\text{dno}=x.\text{dno})\}. 
+ \{ ⟨ eeno, ename, dnameDep ⟩ | ∃ e∈Employee}∃ d∈Dependent}∃ dep∈Department}(e.eno}=d.eno}∧ d.eno}=e.eno}? )…\}  — better write clearly:
+ \{ t | t ∈ Employee} ∧ ∃ s ∈ Dependent}\,(\,s.eno}=t.eno}∧ s.dno}=(result of subquery)}\,)\}  projected to (eno,ename,name). A standard answer:
+ \{ ⟨ e.eno}, e.ename}, d.name}⟩ | e∈Employee}∧ d∈Dependent}∧ e.eno}=d.eno}∧ ∃ x∈Department}(x.dname}='Research-1'∧ d.dno}=x.dno})\}. 
 
 #### (3) Relational Algebra to SQL
 “Given: A ← π(eno, ename, dname, age)(Employee ⋈ Department); B ← π(dname, pdno, allocation, pname)(Department ⋈ Project); Find the SQL equivalent of the given result expression.” (join predicates/result expression to be read carefully from original; the user text notes this.)  
@@ -161,10 +161,10 @@ ON A.dname = B.dname;
 
 **Answer:**
 
-1. **Projection (π):** Selects specified columns from a relation and removes duplicate tuples. Example:  \pi_{\text{Name,Dept}}(\text{EMP}) . **Generalized projection** allows expressions:  \pi_{\text{ID, Salary*12}}(\text{EMP}) .
-2. **Semi Join (⋉):**  R \ltimes_\theta S  returns tuples of R that have **at least one** match in S under condition θ; result attributes are only from R. Useful in distributed queries. Example: students who have taken some course.
-3. **Left Outer Join (⟕):**  R \mathop{\Leftarrow\!\Join}_\theta S  returns all tuples of R plus matched tuples of S; where no match, S attributes are **NULL**. Example: all employees and their department (NULL if none).
-4. **Group-By / Aggregation (𝒢):** Groups tuples by grouping attributes and applies aggregate functions (SUM, AVG, COUNT, MIN, MAX). Example:  {}_{\text{Dept}}\mathcal{G}_{\text{COUNT(Eid)},\text{AVG(Salary)}}(\text{EMP})  gives count and average salary per department.
+1. **Projection (π):** Selects specified columns from a relation and removes duplicate tuples. Example:  π_{Name,Dept}}(EMP}) . **Generalized projection** allows expressions:  π_{ID, Salary*12}}(EMP}) .
+2. **Semi Join (⋉):**  R ⋉_θ S  returns tuples of R that have **at least one** match in S under condition θ; result attributes are only from R. Useful in distributed queries. Example: students who have taken some course.
+3. **Left Outer Join (⟕):**  R {⇐\!⋈}_θ S  returns all tuples of R plus matched tuples of S; where no match, S attributes are **NULL**. Example: all employees and their department (NULL if none).
+4. **Group-By / Aggregation (𝒢):** Groups tuples by grouping attributes and applies aggregate functions (SUM, AVG, COUNT, MIN, MAX). Example:  _{Dept}}𝒢_{COUNT(Eid)},AVG(Salary)}}(EMP})  gives count and average salary per department.
 
 
 
@@ -372,7 +372,7 @@ AND locates_in.city = lives.city;
 Schema: `works(personname,companyname,salary); lives(personname,street,city); locates_in(companyname,city);`
 
 **Answer:**
-Original (conceptual RA):  \pi_{\text{person\_name}}(\sigma_{\text{w.personname=l.personname}∧\text{w.companyname=li.companyname}∧\text{li.city=l.city}}(\text{works }w \times \text{ lives }l \times \text{ locates\_in }li)) 
+Original (conceptual RA):  π_{person\_name}}(σ_{w.personname=l.personname}∧w.companyname=li.companyname}∧li.city=l.city}}(works }w ×  lives }l ×  locates\_in }li)) 
 
 **Heuristic steps:**
 1. **Break AND into cascaded selections / push selections down early.** Conditions: join on names/company and `li.city = l.city`. No selection filter given except joins, but we can still push joins early? Or do selections first if any. Here only join conditions.
@@ -380,15 +380,15 @@ Original (conceptual RA):  \pi_{\text{person\_name}}(\sigma_{\text{w.personname=
 3. **Push projection early:** project needed attributes early to reduce width: from works need `personname,companyname`; from lives need `personname,city`; from locates_in need `companyname,city`.
 
 **Optimized steps (tree-like description):**
--  T1 = \pi_{\text{personname,companyname}}(\text{works}) 
--  T2 = \pi_{\text{personname,city}}(\text{lives}) 
--  T3 = \pi_{\text{companyname,city}}(\text{locates\_in}) 
--  T4 = T1 ⋈_{\text{personname}} T2  (gives personname,companyname,city)
--  T5 = T4 ⋈_{\text{companyname,city}} T3  (matches company location city with person city)
-- Final:  \pi_{\text{personname}}(T5) 
+-  T1 = π_{personname,companyname}}(works}) 
+-  T2 = π_{personname,city}}(lives}) 
+-  T3 = π_{companyname,city}}(locates\_in}) 
+-  T4 = T1 ⋈_{personname}} T2  (gives personname,companyname,city)
+-  T5 = T4 ⋈_{companyname,city}} T3  (matches company location city with person city)
+- Final:  π_{personname}}(T5) 
 
 **Final optimized RA (concise):**
- \pi_{\text{w.personname}}\left((\pi_{\text{personname,companyname}}(\text{works}) ⋈_{\text{personname}} \pi_{\text{personname,city}}(\text{lives})) ⋈_{\text{companyname,city}} \pi_{\text{companyname,city}}(\text{locates\_in})\right) 
+ π_{w.personname}}((π_{personname,companyname}}(works}) ⋈_{personname}} π_{personname,city}}(lives})) ⋈_{companyname,city}} π_{companyname,city}}(locates\_in})) 
 
 This applies heuristic rules: early projection, doing joins after reducing attributes (and conceptually forming smaller intermediate results).
 

@@ -39,7 +39,7 @@ A set of FDs  F_{min}  is a **minimal cover** (or canonical cover) of  F  if it 
 3. No attribute on the left-hand side is **extraneous** — removing it changes the closure.
 
 **Algorithm:**
-1. **Split RHS:** Replace every  X → Y_1Y_2\ldots Y_n  with  X → Y_1, X → Y_2, \ldots, X → Y_n  using the decomposition rule.
+1. **Split RHS:** Replace every  X → Y_1Y_2… Y_n  with  X → Y_1, X → Y_2, …, X → Y_n  using the decomposition rule.
 2. **Remove extraneous LHS attributes:** For an FD  X → Y , test each attribute  A ∈ X  by computing  (X - \{A\})^+  under the current FD set. If  Y  is still in that closure,  A  is extraneous and can be removed.
 3. **Remove redundant FDs:** For each FD  X → Y , temporarily remove it and compute  X^+  using the remaining FDs. If  Y  is still in  X^+ , the FD is redundant and can be dropped.
 
@@ -138,7 +138,7 @@ A relation is in 4NF if it is in BCNF and has no non-trivial MVD  X ↠ Y  where
 Example: `EmpSkillProject(EID,Skill,Project)` with `EID ↠ Skill` and `EID ↠ Project` independently causes repeated skill–project pairs. Since `EID` is not a superkey of the full relation, 4NF is violated. Decompose losslessly into `EmpSkill(EID,Skill)` and `EmpProject(EID,Project)`. Each table stores one kind of fact, and the cross-product is reconstructed by a join only when needed.
 
 ### 5NF (PJNF)
-A relation is in 5NF if it is in 4NF and has no non-trivial join dependency not implied by candidate keys. A join dependency  ⋈(R_1, R_2, \ldots, R_n)  says that the relation equals the join of its projections. 5NF is also called Project-Join Normal Form (PJNF). It avoids redundancy that appears only when three or more relations are joined; a relation that cannot be losslessly decomposed into smaller relations is already in 5NF.
+A relation is in 5NF if it is in 4NF and has no non-trivial join dependency not implied by candidate keys. A join dependency  ⋈(R_1, R_2, …, R_n)  says that the relation equals the join of its projections. 5NF is also called Project-Join Normal Form (PJNF). It avoids redundancy that appears only when three or more relations are joined; a relation that cannot be losslessly decomposed into smaller relations is already in 5NF.
 
 Classic example: a ternary supplier–part–project relation where a particular part is supplied by a supplier only for a specific project combination. Such a relation may be losslessly decomposed into the binary relations `SP(Supplier,Part)`, `PJ(Part,Project)`, and `SP(Supplier,Project)`, but not into just two of them. If such a join dependency exists and is not implied by the keys, 5NF requires the three-way decomposition.
 
@@ -172,14 +172,14 @@ Relational algebra operators are grouped into:
 ### 1. Selection (σ)
 Selection filters tuples that satisfy a predicate (selection condition). It operates on rows and produces a horizontal subset of the relation.
 
- \sigma_{Salary>50000}(EMP) 
+ σ_{Salary>50000}(EMP) 
 
-We can combine conditions with AND ( ∧ ), OR ( ∨ ), and NOT ( ¬ ), e.g.,  \sigma_{Dept='CSE' ∧ Salary>50000}(EMP) . Selection **does not change the attributes (degree)** of the relation; it only reduces the number of tuples. It is commutative and can be pushed down below joins, which is a key optimization rule.
+We can combine conditions with AND ( ∧ ), OR ( ∨ ), and NOT ( ¬ ), e.g.,  σ_{Dept='CSE' ∧ Salary>50000}(EMP) . Selection **does not change the attributes (degree)** of the relation; it only reduces the number of tuples. It is commutative and can be pushed down below joins, which is a key optimization rule.
 
 ### 2. Projection (π)
 Projection selects required attributes and removes duplicate tuples. It operates on columns and produces a vertical subset of the relation.
 
- \pi_{Name,Dept}(EMP) 
+ π_{Name,Dept}(EMP) 
 
 The result contains only the listed columns, and if two rows become identical after projection, only one copy is kept. Projection **reduces the degree** of the relation. It should be pushed down wherever possible to reduce the amount of data carried through later operations.
 
@@ -196,19 +196,19 @@ A join is equivalent to a Cartesian product followed by a selection, and it is a
 ### 4. Rename (ρ)
 Rename changes the name of a relation or its attributes, or assigns a name to an intermediate result.
 
- \rho_{E(ID,Name)}(EMP) 
+ ρ_{E(ID,Name)}(EMP) 
 
 This makes the expression clearer, allows a relation to be joined with itself, and lets us refer to attributes by convenient names. Rename does not change the tuples or the number of attributes — only the names.
 
 ### 5. Generalized projection
 Generalized projection extends ordinary projection by allowing arithmetic expressions, functions, or computed values in the projection list.
 
- \pi_{EID, Salary*12 → AnnualSalary}(EMP) 
+ π_{EID, Salary*12 → AnnualSalary}(EMP) 
 
 Instead of only copying existing columns, it computes new ones (annual salary, total marks, formatted names). This makes relational algebra expressive enough to model SQL expressions such as `SELECT Salary*12 AS AnnualSalary ...`.
 
 ### 6. Set operations (brief)
-Union  ∪ , intersection  ∩ , set difference  - , and Cartesian product  \times  combine relations that meet union compatibility (same degree and compatible domains). Cartesian product pairs every tuple of one relation with every tuple of the other and forms the basis of joins.
+Union  ∪ , intersection  ∩ , set difference  - , and Cartesian product  ×  combine relations that meet union compatibility (same degree and compatible domains). Cartesian product pairs every tuple of one relation with every tuple of the other and forms the basis of joins.
 
 ### Conclusion
 Selection reduces tuples, projection reduces attributes, join connects relations, rename provides clarity, and generalized projection computes derived values. Together they form a complete, composable set of operations for expressing relational queries.
@@ -221,47 +221,47 @@ Selection reduces tuples, projection reduces attributes, join connects relations
 
 ### Introduction
 SQL is declarative; relational algebra is procedural; tuple relational calculus (TRC) is logic-based. Conversion is systematic because each SQL clause maps to one construct:
-- `SELECT` → projection  \pi 
-- `WHERE` → selection  \sigma 
+- `SELECT` → projection  π 
+- `WHERE` → selection  σ 
 - `FROM`/`JOIN` → join  ⋈ 
-- `GROUP BY` / aggregates → grouping and aggregate operators (e.g.,  \mathcal{G} )
-- TRC:  \{t \mid P(t)\} , using `∃` (exists) and `∀` (for all) for joined relations.
+- `GROUP BY` / aggregates → grouping and aggregate operators (e.g.,  𝒢 )
+- TRC:  \{t | P(t)\} , using `∃` (exists) and `∀` (for all) for joined relations.
 
 Domain relational calculus (DRC) is the other form of relational calculus; it uses domain variables ranging over attribute values rather than tuple variables. TRC and DRC are equally expressive and are both non-procedural.
 
 ### Example 1 — Simple selection and projection
 SQL: `SELECT Name FROM Student WHERE Dept='CSE';`
 
-RA:  \pi_{Name}(\sigma_{Dept='CSE'}(Student)) 
+RA:  π_{Name}(σ_{Dept='CSE'}(Student)) 
 
-TRC:  \{t.Name \mid t ∈ Student ∧ t.Dept='CSE'\} 
+TRC:  \{t.Name | t ∈ Student ∧ t.Dept='CSE'\} 
 
-DRC:  \{⟨ n ⟩ \mid ∃ s,d,g\,(⟨ s,n,d,g⟩ ∈ Student ∧ d='CSE')\} 
+DRC:  \{⟨ n ⟩ | ∃ s,d,g\,(⟨ s,n,d,g⟩ ∈ Student ∧ d='CSE')\} 
 
 Here the `WHERE` clause becomes a selection, and the `SELECT` list becomes a projection. In TRC the tuple variable `t` is constrained to `Student` and then filtered by the predicate.
 
 ### Example 2 — Multi-table join
 SQL: `SELECT S.Name, C.Title FROM Student S JOIN Enroll E ON S.RollNo=E.RollNo JOIN Course C ON E.CID=C.CID;`
 
-RA:  \pi_{S.Name,C.Title}(Student ⋈ Enroll ⋈ Course) 
+RA:  π_{S.Name,C.Title}(Student ⋈ Enroll ⋈ Course) 
 
-TRC:  \{⟨ s.Name,c.Title⟩ \mid s∈ Student ∧ ∃ e∈ Enroll\,∃ c∈ Course\,(e.RollNo=s.RollNo ∧ c.CID=e.CID)\} 
+TRC:  \{⟨ s.Name,c.Title⟩ | s∈ Student ∧ ∃ e∈ Enroll\,∃ c∈ Course\,(e.RollNo=s.RollNo ∧ c.CID=e.CID)\} 
 
 Each joined table is represented by an existential quantifier in TRC, and the join conditions become equality predicates linking the variables. Only the requested attributes appear in the result tuple.
 
 ### Example 3 — Selection with OR and a non-equality condition
 SQL: `SELECT RollNo FROM Student WHERE Dept='CSE' OR Marks>90;`
 
-RA:  \pi_{RollNo}(\sigma_{Dept='CSE' ∨ Marks>90}(Student)) 
+RA:  π_{RollNo}(σ_{Dept='CSE' ∨ Marks>90}(Student)) 
 
-TRC:  \{t.RollNo \mid t ∈ Student ∧ (t.Dept='CSE' ∨ t.Marks>90)\} 
+TRC:  \{t.RollNo | t ∈ Student ∧ (t.Dept='CSE' ∨ t.Marks>90)\} 
 
 Logical connectives in SQL map directly to  ∧ ,  ∨ , and  ¬  in both algebra predicates and calculus formulas.
 
 ### Example 4 — Aggregation with grouping
 SQL: `SELECT Dept, COUNT(*) FROM Student GROUP BY Dept;`
 
-RA:  \mathcal{G}_{Dept,\,COUNT(*)}(Student)  (grouping operator, sometimes written  {}_{Dept}\mathcal{G}_{COUNT(*)}(Student) )
+RA:  𝒢_{Dept,\,COUNT(*)}(Student)  (grouping operator, sometimes written  _{Dept}𝒢_{COUNT(*)}(Student) )
 
 TRC: pure TRC has no aggregation, so this query is expressed with extended calculus or relational algebra with the grouping operator. This is a known limitation: basic relational algebra and calculus are not relationally complete for aggregate queries, and SQL extends them.
 

@@ -289,22 +289,22 @@ If you share the transcribed schedules (e.g., `r1(A), w2(A), ...`), I can solve 
 
 ### Q8(a) — 5 Marks
 **Optimize the following SQL based on Heuristic Query Optimization Technique:**
- \pi_{Pnumber,Dnum,Lname,Address,Bdate}\left((\sigma_{Plocation='Stafford'}(PROJECT)) ⋈_{Dnum=Dnumber}(DEPARTMENT) ⋈_{Mgr\_ssn=Ssn}(EMPLOYEE)\right) 
+ π_{Pnumber,Dnum,Lname,Address,Bdate}((σ_{Plocation='Stafford'}(PROJECT)) ⋈_{Dnum=Dnumber}(DEPARTMENT) ⋈_{Mgr\_ssn=Ssn}(EMPLOYEE)) 
 
 **Answer:**  
 **Given expression (initial):** Select from PROJECT filtered by Plocation='Stafford', join with DEPARTMENT on Dnum=Dnumber, join with EMPLOYEE on Mgr_ssn=Ssn, then project those 5 attributes.
 
 **Heuristic steps:**
-1. **Push selection down:**  \sigma_{Plocation='Stafford'}  is on PROJECT → apply it to PROJECT first:  \sigma_{Plocation='Stafford'}(PROJECT)  gives small set (only Stafford projects).
+1. **Push selection down:**  σ_{Plocation='Stafford'}  is on PROJECT → apply it to PROJECT first:  σ_{Plocation='Stafford'}(PROJECT)  gives small set (only Stafford projects).
 2. **Perform joins early on reduced relations:** join the filtered PROJECT with DEPARTMENT on `Dnum = Dnumber` (now only relevant departments). Then join result with EMPLOYEE on `Mgr_ssn = Ssn`.
-3. **Push projection down:** project only needed attributes at each step to reduce intermediate size: from PROJECT need `Pnumber,Dnum,Plocation?` no need Plocation after filter but keep `Pnumber,Dnum`; from DEPARTMENT need `Dnum,Dnumber,Mgr_ssn?` need `Dnum,Dnumber` for join and? result needs `Dnum` and joins give manager — need `Mgr_ssn` to join EMPLOYEE and? result needs `Lname,Address,Bdate` from EMPLOYEE (and `Pnumber,Dnum` from others). So push projections:  \pi_{Pnumber,Dnum}( \sigma_{Plocation='Stafford'}(PROJECT)) ,  \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) ,  \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) .
+3. **Push projection down:** project only needed attributes at each step to reduce intermediate size: from PROJECT need `Pnumber,Dnum,Plocation?` no need Plocation after filter but keep `Pnumber,Dnum`; from DEPARTMENT need `Dnum,Dnumber,Mgr_ssn?` need `Dnum,Dnumber` for join and? result needs `Dnum` and joins give manager — need `Mgr_ssn` to join EMPLOYEE and? result needs `Lname,Address,Bdate` from EMPLOYEE (and `Pnumber,Dnum` from others). So push projections:  π_{Pnumber,Dnum}( σ_{Plocation='Stafford'}(PROJECT)) ,  π_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) ,  π_{Ssn,Lname,Address,Bdate}(EMPLOYEE) .
 
 **Optimized tree (conceptual):**
--  R1 = \pi_{Pnumber,Dnum}(\sigma_{Plocation='Stafford'}(PROJECT)) 
--  R2 = \pi_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) 
+-  R1 = π_{Pnumber,Dnum}(σ_{Plocation='Stafford'}(PROJECT)) 
+-  R2 = π_{Dnum,Dnumber,Mgr\_ssn}(DEPARTMENT) 
 -  R3 = R1 ⋈_{Dnum=Dnumber} R2 
--  R4 = \pi_{Ssn,Lname,Address,Bdate}(EMPLOYEE) 
--  Result = \pi_{Pnumber,Dnum,Lname,Address,Bdate}(R3 ⋈_{Mgr\_ssn=Ssn} R4) 
+-  R4 = π_{Ssn,Lname,Address,Bdate}(EMPLOYEE) 
+-  Result = π_{Pnumber,Dnum,Lname,Address,Bdate}(R3 ⋈_{Mgr\_ssn=Ssn} R4) 
 
 This applies: selection pushdown, early projection, join order after reduction (stafford projects first).
 

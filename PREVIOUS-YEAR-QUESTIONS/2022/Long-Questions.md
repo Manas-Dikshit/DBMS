@@ -77,7 +77,7 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 1. **RA:**  
 `DeptM ← σ_{Dname='Manufacturing'}(Department)`  
 `Res ← π_{Dept#}(DeptM ⋈_{Dept#.Dept#=Employee.Dept#} Employee)`  
-`Count ← {}_{ }G_{COUNT(Emp#)}(Res)` (or count tuples of employees in that dept): better: `π_{Ename}(Employee ⋈_{Dept#}(π_{Dept#}(σ_{Dname='Manufacturing'}(Department))))` gives employees; count = count of these. In pure RA:  
+`Count ← _{ }G_{COUNT(Emp#)}(Res)` (or count tuples of employees in that dept): better: `π_{Ename}(Employee ⋈_{Dept#}(π_{Dept#}(σ_{Dname='Manufacturing'}(Department))))` gives employees; count = count of these. In pure RA:  
 `T ← Employee ⋈ (π_{Dept#}(σ_{Dname='Manufacturing'}(Department)))` then `G_{COUNT(Emp#)→Num}(T)`.
 
 2. **RA (boss of "Sbarama"):** Let S be employee named Sbarama: `Semp ← σ_{Ename='Sbarama'}(Employee)`. Boss is Employee whose Emp# = Semp.Boss#:  
