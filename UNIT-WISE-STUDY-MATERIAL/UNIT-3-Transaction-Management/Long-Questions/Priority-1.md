@@ -104,7 +104,7 @@ A schedule is **conflict serializable** if it can be transformed into some seria
 
 ### Precedence graph (serializability graph)
 - Nodes = transactions in the schedule.
-- Directed edge \( T_i \rightarrow T_j \) if a conflicting operation of \( T_i \) occurs **before** a conflicting operation of \( T_j \) on the same data item.
+- Directed edge  T_i → T_j  if a conflicting operation of  T_i  occurs **before** a conflicting operation of  T_j  on the same data item.
 
 The schedule is **conflict serializable if and only if the graph is acyclic**. If the graph has a **cycle**, the schedule is not conflict serializable.
 

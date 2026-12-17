@@ -12,7 +12,7 @@ A **deadlock** occurs when two or more transactions are waiting indefinitely for
 
 **Handling (common methods):**
 - **Prevention:** Use protocols that prevent cycles. Examples: **Conservative (static) 2PL** (acquire all locks before execution, so a transaction never waits while holding some locks in a way that creates cycles), or impose a **global lock ordering** (request locks in a fixed order, e.g., always lock A before B).
-- **Detection:** Build a **wait-for graph** where nodes are transactions and an edge \( T_i \rightarrow T_j \) means T_i is waiting for a lock held by T_j. If a **cycle** exists, a deadlock has occurred. The DBMS selects a **victim** transaction (based on cost, age, or number of locks held) and aborts/rolls it back to break the cycle, releasing its locks.
+- **Detection:** Build a **wait-for graph** where nodes are transactions and an edge  T_i → T_j  means T_i is waiting for a lock held by T_j. If a **cycle** exists, a deadlock has occurred. The DBMS selects a **victim** transaction (based on cost, age, or number of locks held) and aborts/rolls it back to break the cycle, releasing its locks.
 - **Timeout:** Abort a transaction if it waits too long. This is simple to implement but may abort non-deadlocked transactions (false positives) and can be slow to detect real deadlocks.
 
 ### Starvation
@@ -46,7 +46,7 @@ A non-serial schedule interleaves transactions to improve concurrency, but it mu
 ### Conflict schedule / conflict serializability
 Two operations **conflict** if they belong to different transactions, access the same data item, and **at least one is a write**. Non-conflicting operations can be swapped without changing the result.
 
-A schedule is **conflict serializable** if it can be transformed into some serial schedule by swapping non-conflicting operations. Equivalently, the **precedence graph** (nodes = transactions, edge \( T_i \rightarrow T_j \) if a conflicting operation of T_i comes before T_j on the same item) has **no cycle**. A topological order of the graph gives an equivalent serial schedule.
+A schedule is **conflict serializable** if it can be transformed into some serial schedule by swapping non-conflicting operations. Equivalently, the **precedence graph** (nodes = transactions, edge  T_i → T_j  if a conflicting operation of T_i comes before T_j on the same item) has **no cycle**. A topological order of the graph gives an equivalent serial schedule.
 
 Example: if T1 reads X then T2 writes X, there is a conflict edge T1→T2; all such edges together determine the possible serial orderings.
 

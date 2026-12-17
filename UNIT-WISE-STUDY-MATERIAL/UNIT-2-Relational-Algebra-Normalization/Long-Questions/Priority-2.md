@@ -26,7 +26,7 @@ An FD such as `EmpID → EmpName` means that once the employee ID is known, the 
 An MVD such as `EmpID ↠ Skill` means that an employee can have several skills, and the set of skills does not depend on the set of projects the employee works on. If we store `EmpSkillProject(EID, Skill, Project)` with both `EID ↠ Skill` and `EID ↠ Project`, the table must contain every skill paired with every project, even when a particular skill is unrelated to a particular project. These generated rows are the redundancy that 4NF removes.
 
 ### Relationship between FD and MVD
-Every FD is also an MVD: if \( X \rightarrow Y \), then \( X \twoheadrightarrow Y \). The reverse is not true. An MVD becomes an FD only when the set of Y values for each X has exactly one member. The complementation rule also distinguishes them: \( X \twoheadrightarrow Y \) implies \( X \twoheadrightarrow R-Y \), whereas an FD has no such rule.
+Every FD is also an MVD: if  X → Y , then  X ↠ Y . The reverse is not true. An MVD becomes an FD only when the set of Y values for each X has exactly one member. The complementation rule also distinguishes them:  X ↠ Y  implies  X ↠ R-Y , whereas an FD has no such rule.
 
 ### Key point
 MVD indicates that `Y` and other attributes outside `X∪Y` are independent for a fixed `X`, often leading to redundancy if stored together (fixed by 4NF decomposition). A relation may satisfy all FDs and still be in BCNF yet violate 4NF, because BCNF checks only functional dependencies, not multivalued ones.
@@ -53,7 +53,7 @@ A relation is in **4NF** if it is in **BCNF** and has **no non-trivial multivalu
 ### 5NF (Fifth Normal Form / Project-Join Normal Form)
 A relation is in **5NF** if it is in **4NF** and **cannot be decomposed into smaller relations by joins without loss** (no non-trivial join dependencies that are not implied by candidate keys). It deals with cases where information can be reconstructed only by joining three or more relations. It is also called Project-Join Normal Form (PJNF).
 
-A join dependency \( \bowtie(R_1, R_2, \ldots, R_n) \) states that \( R = R_1 \bowtie R_2 \bowtie \ldots \bowtie R_n \). 5NF requires that any such dependency be implied by candidate keys; otherwise the relation must be decomposed into those components.
+A join dependency  ⋈(R_1, R_2, \ldots, R_n)  states that  R = R_1 ⋈ R_2 ⋈ \ldots ⋈ R_n . 5NF requires that any such dependency be implied by candidate keys; otherwise the relation must be decomposed into those components.
 
 **Example (classic):** `AgentCompanyProduct(Agent, Company, Product)` describing which agents represent which companies for which products. Suppose the valid combinations follow the rule that if an agent represents a company and the company supplies a product and the agent handles that product, then the triple is valid. This relation can be losslessly decomposed into three binary relations `AC(Agent,Company)`, `CP(Company,Product)`, and `AP(Agent,Product)`, but not into just two. If this join dependency is not implied by the keys, the relation is not in 5NF and must be split into the three relations.
 
@@ -166,7 +166,7 @@ A right outer join (`⟗` in some notations, often `⟖`) is the mirror image: i
 | Duplicate left rows | Eliminated | One per matching right row |
 | Question answered | "Does a match exist?" | "Show everything from the left, with matches where they exist" |
 | Main use | Filtering and reducing data transfer | Preserving all left-side records |
-| Expressible as | \( \pi_{R}(R \bowtie S) \) | Join plus union with unmatched left rows padded by NULL |
+| Expressible as |  \pi_{R}(R ⋈ S)  | Join plus union with unmatched left rows padded by NULL |
 
 ### Worked illustration
 Given `Student(RollNo, Name)` with rows `(1, A)`, `(2, B)`, `(3, C)` and `Enroll(RollNo, CID)` with rows `(1, DBMS)`, `(1, OS)`, `(2, DBMS)`:

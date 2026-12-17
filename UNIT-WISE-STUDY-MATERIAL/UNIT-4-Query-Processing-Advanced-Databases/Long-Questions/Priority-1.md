@@ -49,8 +49,8 @@ Heuristic optimization uses fixed rules rather than exhaustive cost comparison t
 ### Example
 SQL idea: names of students in CS department.
 
-Initial tree: \( \pi_{Name}(\sigma_{Dept='CS'}(Student \bowtie Enroll)) \) if the filter on Student is intended.  
-Heuristic rewrite: \( \pi_{Name}((\sigma_{Dept='CS'}(Student)) \bowtie Enroll) \) — filtering Student before join reduces the number of tuples entering the join.
+Initial tree:  \pi_{Name}(\sigma_{Dept='CS'}(Student ⋈ Enroll))  if the filter on Student is intended.  
+Heuristic rewrite:  \pi_{Name}((\sigma_{Dept='CS'}(Student)) ⋈ Enroll)  — filtering Student before join reduces the number of tuples entering the join.
 
 ```
               π_Name
