@@ -142,7 +142,7 @@ Semi join and left outer join are special join operations used to answer differe
 ### Semi Join
 A **semi join** (`⋉`) returns tuples from the left relation that have at least one matching tuple in the right relation; columns of the right relation are **not** included.
 
-`R ⋉ S = π_{attrs(R)}(R ⋈ S)`
+`R ⋉ S = π(attrs(R))(R ⋈ S)`
 
 Because the projection removes right-side columns and eliminates duplicates, each qualifying left tuple appears exactly once even if it has several matches in S.
 
@@ -166,7 +166,7 @@ A right outer join (`⟗` in some notations, often `⟖`) is the mirror image: i
 | Duplicate left rows | Eliminated | One per matching right row |
 | Question answered | "Does a match exist?" | "Show everything from the left, with matches where they exist" |
 | Main use | Filtering and reducing data transfer | Preserving all left-side records |
-| Expressible as |  π_{R}(R ⋈ S)  | Join plus union with unmatched left rows padded by NULL |
+| Expressible as |  π(R)(R ⋈ S)  | Join plus union with unmatched left rows padded by NULL |
 
 ### Worked illustration
 Given `Student(RollNo, Name)` with rows `(1, A)`, `(2, B)`, `(3, C)` and `Enroll(RollNo, CID)` with rows `(1, DBMS)`, `(1, OS)`, `(2, DBMS)`:

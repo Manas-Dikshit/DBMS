@@ -1,12 +1,12 @@
 # Important Formulas / Procedures
 
-## Attribute Closure (X^+)
-1. `X^+ = X`
-2. Repeat: if `Y→Z` and `Y ⊆ X^+`, add `Z` to `X^+`
+## Attribute Closure (X⁺)
+1. `X⁺ = X`
+2. Repeat: if `Y→Z` and `Y ⊆ X⁺`, add `Z` to `X⁺`
 3. Stop when no change.
 
 ## Candidate Key Test
-- Find minimal X with `X^+ = all attributes`.
+- Find minimal X with `X⁺ = all attributes`.
 - Remove any attribute from a candidate key breaks the closure to full set? (minimality)
 
 ## Minimal Cover Steps

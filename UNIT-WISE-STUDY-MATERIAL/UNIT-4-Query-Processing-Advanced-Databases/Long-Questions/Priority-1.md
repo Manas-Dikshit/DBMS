@@ -49,15 +49,15 @@ Heuristic optimization uses fixed rules rather than exhaustive cost comparison t
 ### Example
 SQL idea: names of students in CS department.
 
-Initial tree:  π_{Name}(σ_{Dept='CS'}(Student ⋈ Enroll))  if the filter on Student is intended.  
-Heuristic rewrite:  π_{Name}((σ_{Dept='CS'}(Student)) ⋈ Enroll)  — filtering Student before join reduces the number of tuples entering the join.
+Initial tree:  π(Name)(σ(Dept='CS')(Student ⋈ Enroll))  if the filter on Student is intended.  
+Heuristic rewrite:  π(Name)((σ(Dept='CS')(Student)) ⋈ Enroll)  — filtering Student before join reduces the number of tuples entering the join.
 
 ```
               π_Name
                 |
                ⋈
               / \
- σ_{Dept='CS'}   Enroll
+ σ(Dept='CS'}   Enroll
       |
    Student
 ```

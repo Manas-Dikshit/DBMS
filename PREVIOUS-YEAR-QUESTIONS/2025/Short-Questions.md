@@ -21,15 +21,15 @@
 
 ## Q3. Consider relation EMP(Eid, Dept, Salary). Find the average salary in each department using Relational Algebra. (2 marks)
 Use the **aggregate/grouping** form in relational algebra (as commonly written in exams):  
- 𝒢_{Dept},\; AVG}(Salary}) → AvgSal}}(EMP}) 
+ 𝒢(Dept),  AVG(Salary) → AvgSal(EMP) 
 
-Alternatively in some texts:  _{Dept}}𝒢_{AVG(Salary)}}(EMP}) . The standard answer expects grouping by `Dept` with aggregate `AVG(Salary)`.
+Alternatively in some texts:  (Dept)𝒢(AVG(Salary))(EMP) . The standard answer expects grouping by `Dept` with aggregate `AVG(Salary)`.
 
 ---
 
 ## Q4. Relation SALES(Cust, Prod, Qty, Price) stores one row per product purchased in an order. Use generalized projection operator of Relational Algebra to retrieve total revenue (sum of Qty × Price) per customer. (2 marks)
- π_{Cust},\; SUM}(Qty}×Price}) → Revenue}}(SALES})  in generalized projection/aggregation notation, or more explicitly:  
- _{Cust}}𝒢_{SUM}(Qty}*Price}) → Revenue}}(SALES}) .
+ π(Cust),  SUM(Qty×Price) → Revenue(SALES)  in generalized projection/aggregation notation, or more explicitly:  
+ (Cust)𝒢(SUM)(Qty*Price) → Revenue(SALES) .
 
 (Exam answer: apply aggregation with expression `Qty*Price` grouped by `Cust` giving `Revenue = SUM(Qty*Price)`.)
 
@@ -37,20 +37,20 @@ Alternatively in some texts:  _{Dept}}𝒢_{AVG(Salary)}}(EMP}) . The standard a
 
 ## Q5. A relation R(A, B, C, D) has functional dependencies: A → B, B → C, and A,D → C. Find a candidate key. (2 marks)
 Compute closures:
--  A^+ = \{A, B, C\} ≠ \{A,B,C,D\} 
--  D^+ = \{D\} 
--  AD^+ = (A^+ ∪ D^+)^?  stepwise: start {A,D}; from A→B get {A,D,B}; from B→C get {A,D,B,C} → now has C; check A,D→C already satisfied. So  AD^+ = \{A,B,C,D\} .
-Check minimality: removing A gives  D^+=\{D\}≠ all; removing D gives  A^+=\{A,B,C\}≠ all.  
+-  A⁺ = {A, B, C} ≠ {A,B,C,D} 
+-  D⁺ = {D} 
+-  AD⁺ = (A⁺ ∪ D⁺)^?  stepwise: start {A,D}; from A→B get {A,D,B}; from B→C get {A,D,B,C} → now has C; check A,D→C already satisfied. So  AD⁺ = {A,B,C,D} .
+Check minimality: removing A gives  D⁺={D}≠ all; removing D gives  A⁺={A,B,C}≠ all.  
 **Candidate key = {A, D}.**
 
 ---
 
 ## Q6. In a relation R(P, Q, R, S) with functional dependencies: P → Q, Q → R, and (P, R) → S, find the closure of (P), i.e. P⁺. (2 marks)
- P^+ = \{P\}  (start).  
-P → Q ⇒  P^+ = \{P,Q\} .  
-Q → R ⇒  P^+ = \{P,Q,R\} .  
-(P,R) → S: now {P,R} ⊆  P^+  ⇒ add S ⇒  P^+ = \{P,Q,R,S\} .  
-**Thus  P^+ = \{P,Q,R,S\}  (P is a candidate key).**
+ P⁺ = {P}  (start).  
+P → Q ⇒  P⁺ = {P,Q} .  
+Q → R ⇒  P⁺ = {P,Q,R} .  
+(P,R) → S: now {P,R} ⊆  P⁺  ⇒ add S ⇒  P⁺ = {P,Q,R,S} .  
+**Thus  P⁺ = {P,Q,R,S}  (P is a candidate key).**
 
 ---
 
@@ -61,7 +61,7 @@ Q → R ⇒  P^+ = \{P,Q,R\} .
 
 ## Q8. Draw Query Tree of the following Relational Algebra statement: (2 marks)
 Given:
- σ_{project.start\_date} > '11-09-2010'}(π_{pname,dno,allocation,pname}}(Department} ⋈_{dno=pdno}} Project})) 
+ σ(project.start_date) > '11-09-2010'(π(pname,dno,allocation,pname)(Department ⋈(dno=pdno) Project)) 
 
 **Query tree (text/ASCII):**
 ```

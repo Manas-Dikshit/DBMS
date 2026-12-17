@@ -116,10 +116,10 @@ flowchart TB
 **Answer:**  
 **Relational algebra** is a **procedural** query language: operations take relations as input and produce relations as output (closure property).
 
-1. **Selection (σ):** Chooses tuples satisfying a condition.  σ_{Salary}>50000}(EMP}) .
-2. **Generalized projection (π):** Projects attributes and allows expressions.  π_{EID, Salary*12 AS Annual}}(EMP}) .
-3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns.  EMP} ⋈ DEPT}  joins on common attribute name(s) like DeptID.
-4. **Rename (ρ):** Renames relation and/or attributes.  ρ_{E(ID},Name})}(EMP})  or  ρ_{S}(EMP}) .
+1. **Selection (σ):** Chooses tuples satisfying a condition.  σ(Salary)>50000(EMP) .
+2. **Generalized projection (π):** Projects attributes and allows expressions.  π(EID, Salary*12 AS Annual)(EMP) .
+3. **Natural join (⋈):** Joins relations on **equality of all common attributes**, then removes duplicate common columns.  EMP ⋈ DEPT  joins on common attribute name(s) like DeptID.
+4. **Rename (ρ):** Renames relation and/or attributes.  ρ(E(ID),Name)(EMP)  or  ρ(S)(EMP) .
 
 
 
@@ -131,23 +131,23 @@ flowchart TB
 **Given REL(P,Q,R,S,T,U,V,W,X), FD = {PQ→R, QS→TU, PS→VW, P→X}. Determine maximum normal form (assume no multivalued attributes). Normalize step-by-step to highest NF.**
 
 **Answer:**  
-**Keys:** Find closure of PQ:  (PQ)^+ = \{P,Q,R\}  (PQ→R). Need S,T,U,V,W,X? From QS need S; from PS need S. Try P,Q,S:  (PQS)^+ = \{P,Q,S,R,T,U,V,W,X\}  using PQ→R, QS→TU, PS→VW, P→X. Yes. Minimal? Try removing Q:  (PS)^+ = \{P,S,V,W,X\}  no. Removing S:  (PQ)^+  missing S,T,U,V,W,X. So **candidate key {P,Q,S}** (prime: P,Q,S).
+**Keys:** Find closure of PQ:  (PQ)⁺ = {P,Q,R}  (PQ→R). Need S,T,U,V,W,X? From QS need S; from PS need S. Try P,Q,S:  (PQS)⁺ = {P,Q,S,R,T,U,V,W,X}  using PQ→R, QS→TU, PS→VW, P→X. Yes. Minimal? Try removing Q:  (PS)⁺ = {P,S,V,W,X}  no. Removing S:  (PQ)⁺  missing S,T,U,V,W,X. So **candidate key {P,Q,S}** (prime: P,Q,S).
 
 **FDs summary:** PQ→R (ok if PQ determines R; PQ is subset related to key), QS→TU (QS part of key context? QS is part of {P,Q,S} not superkey alone but in combination; violates BCNF/3NF style?), PS→VW, P→X. Check each:
-- PQ→R: LHS not superkey? {P,Q}^+ gives {P,Q,R,X} not all ⇒ not superkey, and R not prime? R not in {P,Q,S} ⇒ violates BCNF (and 3NF unless RHS prime). So not in BCNF.
-- QS→TU: {Q,S}^+ gives {Q,S} only ⇒ not superkey, T,U non-prime ⇒ violation.
-- PS→VW: {P,S}^+ gives {P,S,V,W,X} (via PS→VW and P→X) — so {P,S} determines V,W,X; is {P,S} superkey? gives V,W,X but missing Q,R,T,U ⇒ no, not superkey. VW non-prime ⇒ violation.
-- P→X: P^+ gives {P,X} ⇒ not superkey, X non-prime ⇒ violation.
+- PQ→R: LHS not superkey? {P,Q}⁺ gives {P,Q,R,X} not all ⇒ not superkey, and R not prime? R not in {P,Q,S} ⇒ violates BCNF (and 3NF unless RHS prime). So not in BCNF.
+- QS→TU: {Q,S}⁺ gives {Q,S} only ⇒ not superkey, T,U non-prime ⇒ violation.
+- PS→VW: {P,S}⁺ gives {P,S,V,W,X} (via PS→VW and P→X) — so {P,S} determines V,W,X; is {P,S} superkey? gives V,W,X but missing Q,R,T,U ⇒ no, not superkey. VW non-prime ⇒ violation.
+- P→X: P⁺ gives {P,X} ⇒ not superkey, X non-prime ⇒ violation.
 
 So **1NF only** (or at most violating up to BCNF strongly). **Maximum NF is 1NF** (since many violations; no composite partial issues stated except via keys but main issues are BCNF violations).
 
 **Normalization (stepwise, to BCNF):**
 1. **Decompose on P→X (X not prime, P not superkey):** R1(P,X), R2(P,Q,R,S,T,U,V,W). FDs in R2: PQ→R, QS→TU, PS→VW.
-2. In R2, key becomes related to {P,Q,S}? (P→X moved) so in R2 closure of {P,Q,S}: gives P,Q,S,R,T,U,V,W all except? R2 has no X, has others: PQ→R, QS→TU, PS→VW ⇒ {P,Q,S}^+ = {P,Q,S,R,T,U,V,W}. Yes key {P,Q,S}.
-   - PQ→R: {P,Q}^+ in R2 is {P,Q,R} ⇒ not superkey, R non-prime ⇒ violate BCNF. Decompose into R2a(P,Q,R), R2b(P,Q,S,T,U,V,W).
+2. In R2, key becomes related to {P,Q,S}? (P→X moved) so in R2 closure of {P,Q,S}: gives P,Q,S,R,T,U,V,W all except? R2 has no X, has others: PQ→R, QS→TU, PS→VW ⇒ {P,Q,S}⁺ = {P,Q,S,R,T,U,V,W}. Yes key {P,Q,S}.
+   - PQ→R: {P,Q}⁺ in R2 is {P,Q,R} ⇒ not superkey, R non-prime ⇒ violate BCNF. Decompose into R2a(P,Q,R), R2b(P,Q,S,T,U,V,W).
 3. R2b has FDs QS→TU, PS→VW, key {P,Q,S}.
-   - QS→TU: {Q,S}^+ gives {Q,S,T,U}? QS→TU gives T,U ⇒ {Q,S,T,U} not all {P,Q,S,T,U,V,W} ⇒ not superkey ⇒ decompose into R2b1(Q,S,T,U), R2b2(P,Q,S,V,W).
-4. R2b2 has FD PS→VW, key {P,Q,S}. {P,S}^+ gives {P,S,V,W} not all ⇒ decompose into R2b2a(P,S,V,W), R2b2b(P,Q,S).
+   - QS→TU: {Q,S}⁺ gives {Q,S,T,U}? QS→TU gives T,U ⇒ {Q,S,T,U} not all {P,Q,S,T,U,V,W} ⇒ not superkey ⇒ decompose into R2b1(Q,S,T,U), R2b2(P,Q,S,V,W).
+4. R2b2 has FD PS→VW, key {P,Q,S}. {P,S}⁺ gives {P,S,V,W} not all ⇒ decompose into R2b2a(P,S,V,W), R2b2b(P,Q,S).
 
 **Final relations (BCNF):** R1(P,X), R2a(P,Q,R), R2b1(Q,S,T,U), R2b2a(P,S,V,W), R2b2b(P,Q,S). (Check each: keys make LHS superkeys.) This is a lossless-join decomposition in steps (common method); dependency preservation may be lost (some FDs like QS→TU became cross-relation in effect? QS→TU is enforced inside R2b1 — OK if we join carefully, but original FDs: QS→TU is satisfied in R2b1.)
 
@@ -160,12 +160,12 @@ So **1NF only** (or at most violating up to BCNF strongly). **Maximum NF is 1NF*
 ---
 
 ### Q5(b) — 5 Marks
-**Find the minimal set of FDs / Minimum Cover for:**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} 
+**Find the minimal set of FDs / Minimum Cover for:**  F={A→ B,\ AB→ C,\ D→ AC,\ D→ E} 
 
 **Answer:** Same as 2025 Q5(b):  
 Step 1: RHS single ⇒ {A→B, AB→C, D→A, D→C, D→E}.  
 Step 2: AB→C not reducible.  
-Step 3: D→C redundant because D→A, A→B, AB→C derive C? D^+ gives A then B then AB gives C. Yes. Remove D→C. Others kept.  
+Step 3: D→C redundant because D→A, A→B, AB→C derive C? D⁺ gives A then B then AB gives C. Yes. Remove D→C. Others kept.  
 **Minimal cover = {A→B, AB→C, D→A, D→E}.**
 
 

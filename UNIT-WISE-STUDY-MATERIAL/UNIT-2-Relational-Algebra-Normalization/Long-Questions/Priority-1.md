@@ -30,28 +30,28 @@ From these three axioms we can derive useful additional rules:
 Armstrong’s axioms are **sound** (they only derive FDs that really hold) and **complete** (they can derive every FD that follows from a given set). This is why closure-based tests are reliable.
 
 ### Attribute closure
-The closure of a set of attributes  X , written  X^+ , is the set of all attributes functionally determined by  X  using  F . We start with  X^+ = X  and repeatedly add attributes whose determinants are contained in  X^+  until nothing new can be added. Closure is used to test whether  X  is a superkey (if  X^+ = R ), to check whether a given FD is implied by  F , and to find extraneous attributes during minimal-cover computation.
+The closure of a set of attributes  X , written  X⁺ , is the set of all attributes functionally determined by  X  using  F . We start with  X⁺ = X  and repeatedly add attributes whose determinants are contained in  X⁺  until nothing new can be added. Closure is used to test whether  X  is a superkey (if  X⁺ = R ), to check whether a given FD is implied by  F , and to find extraneous attributes during minimal-cover computation.
 
 ### Minimal Cover
-A set of FDs  F_{min}  is a **minimal cover** (or canonical cover) of  F  if it is equivalent to  F  (same closure) and satisfies three conditions:
+A set of FDs  F(min)  is a **minimal cover** (or canonical cover) of  F  if it is equivalent to  F  (same closure) and satisfies three conditions:
 1. Every FD has a **single attribute** on the right-hand side.
 2. No FD is **redundant** — removing any FD changes the closure.
 3. No attribute on the left-hand side is **extraneous** — removing it changes the closure.
 
 **Algorithm:**
 1. **Split RHS:** Replace every  X → Y_1Y_2… Y_n  with  X → Y_1, X → Y_2, …, X → Y_n  using the decomposition rule.
-2. **Remove extraneous LHS attributes:** For an FD  X → Y , test each attribute  A ∈ X  by computing  (X - \{A\})^+  under the current FD set. If  Y  is still in that closure,  A  is extraneous and can be removed.
-3. **Remove redundant FDs:** For each FD  X → Y , temporarily remove it and compute  X^+  using the remaining FDs. If  Y  is still in  X^+ , the FD is redundant and can be dropped.
+2. **Remove extraneous LHS attributes:** For an FD  X → Y , test each attribute  A ∈ X  by computing  (X - {A})⁺  under the current FD set. If  Y  is still in that closure,  A  is extraneous and can be removed.
+3. **Remove redundant FDs:** For each FD  X → Y , temporarily remove it and compute  X⁺  using the remaining FDs. If  Y  is still in  X⁺ , the FD is redundant and can be dropped.
 
-**Worked example:**  F=\{A→ BC, B→ C, A→ B, AB→ C\} .
+**Worked example:**  F={A→ BC, B→ C, A→ B, AB→ C} .
 
 Step 1 — Split RHS:  A→B, A→C, B→C, AB→C .
 
-Step 2 — Check `AB→C`: compute  A^+  using the other FDs. From  A→B  we get  B , and from  B→C  we get  C , so  A^+ = \{A,B,C\} . Since  C ∈ A^+ , attribute  B  is extraneous in `AB→C`; replace `AB→C` by `A→C`. The set now contains `A→B, A→C, B→C, A→C`.
+Step 2 — Check `AB→C`: compute  A⁺  using the other FDs. From  A→B  we get  B , and from  B→C  we get  C , so  A⁺ = {A,B,C} . Since  C ∈ A⁺ , attribute  B  is extraneous in `AB→C`; replace `AB→C` by `A→C`. The set now contains `A→B, A→C, B→C, A→C`.
 
-Step 3 — Remove duplicates and check redundancy: `A→C` is redundant because  A→B  followed by  B→C  already derives  C . Dropping it leaves  \{A→B, B→C\} .
+Step 3 — Remove duplicates and check redundancy: `A→C` is redundant because  A→B  followed by  B→C  already derives  C . Dropping it leaves  {A→B, B→C} .
 
-Final minimal cover: ** \{A→B, B→C\} **.
+Final minimal cover: ** {A→B, B→C} **.
 
 ### Why minimal cover is useful
 A minimal cover keeps all the information of the original FD set in a compact form. It is the standard first step for lossless decomposition into 3NF, for finding candidate keys, and for checking whether a decomposition preserves dependencies. A shorter FD set also makes manual exam calculations less error-prone.
@@ -172,22 +172,22 @@ Relational algebra operators are grouped into:
 ### 1. Selection (σ)
 Selection filters tuples that satisfy a predicate (selection condition). It operates on rows and produces a horizontal subset of the relation.
 
- σ_{Salary>50000}(EMP) 
+ σ(Salary>50000)(EMP) 
 
-We can combine conditions with AND ( ∧ ), OR ( ∨ ), and NOT ( ¬ ), e.g.,  σ_{Dept='CSE' ∧ Salary>50000}(EMP) . Selection **does not change the attributes (degree)** of the relation; it only reduces the number of tuples. It is commutative and can be pushed down below joins, which is a key optimization rule.
+We can combine conditions with AND ( ∧ ), OR ( ∨ ), and NOT ( ¬ ), e.g.,  σ(Dept='CSE' ∧ Salary>50000)(EMP) . Selection **does not change the attributes (degree)** of the relation; it only reduces the number of tuples. It is commutative and can be pushed down below joins, which is a key optimization rule.
 
 ### 2. Projection (π)
 Projection selects required attributes and removes duplicate tuples. It operates on columns and produces a vertical subset of the relation.
 
- π_{Name,Dept}(EMP) 
+ π(Name,Dept)(EMP) 
 
 The result contains only the listed columns, and if two rows become identical after projection, only one copy is kept. Projection **reduces the degree** of the relation. It should be pushed down wherever possible to reduce the amount of data carried through later operations.
 
 ### 3. Join (⋈)
 Join combines related tuples from two relations. It is the most important operator for querying normalized tables, where information is spread across several relations.
 
-- **Theta join:** uses an arbitrary condition, e.g.,  EMP ⋈_{EMP.Salary > DEPT.Budget} DEPT .
-- **Equi join:** theta join where the condition is equality, e.g.,  EMP ⋈_{EMP.DeptID=DEPT.DeptID} DEPT .
+- **Theta join:** uses an arbitrary condition, e.g.,  EMP ⋈(EMP.Salary > DEPT.Budget) DEPT .
+- **Equi join:** theta join where the condition is equality, e.g.,  EMP ⋈(EMP.DeptID=DEPT.DeptID) DEPT .
 - **Natural join:** automatically joins on all common attributes and removes duplicate columns, written  EMP ⋈ DEPT  when both share `DeptID`.
 - **Outer joins:** keep unmatched tuples by padding with NULLs (left, right, full).
 
@@ -196,14 +196,14 @@ A join is equivalent to a Cartesian product followed by a selection, and it is a
 ### 4. Rename (ρ)
 Rename changes the name of a relation or its attributes, or assigns a name to an intermediate result.
 
- ρ_{E(ID,Name)}(EMP) 
+ ρ(E(ID,Name))(EMP) 
 
 This makes the expression clearer, allows a relation to be joined with itself, and lets us refer to attributes by convenient names. Rename does not change the tuples or the number of attributes — only the names.
 
 ### 5. Generalized projection
 Generalized projection extends ordinary projection by allowing arithmetic expressions, functions, or computed values in the projection list.
 
- π_{EID, Salary*12 → AnnualSalary}(EMP) 
+ π(EID, Salary*12 → AnnualSalary)(EMP) 
 
 Instead of only copying existing columns, it computes new ones (annual salary, total marks, formatted names). This makes relational algebra expressive enough to model SQL expressions such as `SELECT Salary*12 AS AnnualSalary ...`.
 
@@ -225,43 +225,43 @@ SQL is declarative; relational algebra is procedural; tuple relational calculus 
 - `WHERE` → selection  σ 
 - `FROM`/`JOIN` → join  ⋈ 
 - `GROUP BY` / aggregates → grouping and aggregate operators (e.g.,  𝒢 )
-- TRC:  \{t | P(t)\} , using `∃` (exists) and `∀` (for all) for joined relations.
+- TRC:  {t | P(t)} , using `∃` (exists) and `∀` (for all) for joined relations.
 
 Domain relational calculus (DRC) is the other form of relational calculus; it uses domain variables ranging over attribute values rather than tuple variables. TRC and DRC are equally expressive and are both non-procedural.
 
 ### Example 1 — Simple selection and projection
 SQL: `SELECT Name FROM Student WHERE Dept='CSE';`
 
-RA:  π_{Name}(σ_{Dept='CSE'}(Student)) 
+RA:  π(Name)(σ(Dept='CSE')(Student)) 
 
-TRC:  \{t.Name | t ∈ Student ∧ t.Dept='CSE'\} 
+TRC:  {t.Name | t ∈ Student ∧ t.Dept='CSE'} 
 
-DRC:  \{⟨ n ⟩ | ∃ s,d,g\,(⟨ s,n,d,g⟩ ∈ Student ∧ d='CSE')\} 
+DRC:  {⟨ n ⟩ | ∃ s,d,g (⟨ s,n,d,g⟩ ∈ Student ∧ d='CSE')} 
 
 Here the `WHERE` clause becomes a selection, and the `SELECT` list becomes a projection. In TRC the tuple variable `t` is constrained to `Student` and then filtered by the predicate.
 
 ### Example 2 — Multi-table join
 SQL: `SELECT S.Name, C.Title FROM Student S JOIN Enroll E ON S.RollNo=E.RollNo JOIN Course C ON E.CID=C.CID;`
 
-RA:  π_{S.Name,C.Title}(Student ⋈ Enroll ⋈ Course) 
+RA:  π(S.Name,C.Title)(Student ⋈ Enroll ⋈ Course) 
 
-TRC:  \{⟨ s.Name,c.Title⟩ | s∈ Student ∧ ∃ e∈ Enroll\,∃ c∈ Course\,(e.RollNo=s.RollNo ∧ c.CID=e.CID)\} 
+TRC:  {⟨ s.Name,c.Title⟩ | s∈ Student ∧ ∃ e∈ Enroll ∃ c∈ Course (e.RollNo=s.RollNo ∧ c.CID=e.CID)} 
 
 Each joined table is represented by an existential quantifier in TRC, and the join conditions become equality predicates linking the variables. Only the requested attributes appear in the result tuple.
 
 ### Example 3 — Selection with OR and a non-equality condition
 SQL: `SELECT RollNo FROM Student WHERE Dept='CSE' OR Marks>90;`
 
-RA:  π_{RollNo}(σ_{Dept='CSE' ∨ Marks>90}(Student)) 
+RA:  π(RollNo)(σ(Dept='CSE' ∨ Marks>90)(Student)) 
 
-TRC:  \{t.RollNo | t ∈ Student ∧ (t.Dept='CSE' ∨ t.Marks>90)\} 
+TRC:  {t.RollNo | t ∈ Student ∧ (t.Dept='CSE' ∨ t.Marks>90)} 
 
 Logical connectives in SQL map directly to  ∧ ,  ∨ , and  ¬  in both algebra predicates and calculus formulas.
 
 ### Example 4 — Aggregation with grouping
 SQL: `SELECT Dept, COUNT(*) FROM Student GROUP BY Dept;`
 
-RA:  𝒢_{Dept,\,COUNT(*)}(Student)  (grouping operator, sometimes written  _{Dept}𝒢_{COUNT(*)}(Student) )
+RA:  𝒢(Dept, COUNT(*))(Student)  (grouping operator, sometimes written  (Dept)𝒢(COUNT(*))(Student) )
 
 TRC: pure TRC has no aggregation, so this query is expressed with extended calculus or relational algebra with the grouping operator. This is a known limitation: basic relational algebra and calculus are not relationally complete for aggregate queries, and SQL extends them.
 

@@ -75,17 +75,17 @@
 Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, HoD, Location); Project(Proj#, Pname, PI, FundAgen, Cost). FKs: Employee.Dept#→Department.Dept#, Department.HoD→Employee.Emp#, Project.PI→Employee.Emp#, Employee.Boss#→Employee.Emp#.
 
 1. **RA:**  
-`DeptM ← σ_{Dname='Manufacturing'}(Department)`  
-`Res ← π_{Dept#}(DeptM ⋈_{Dept#.Dept#=Employee.Dept#} Employee)`  
-`Count ← _{ }G_{COUNT(Emp#)}(Res)` (or count tuples of employees in that dept): better: `π_{Ename}(Employee ⋈_{Dept#}(π_{Dept#}(σ_{Dname='Manufacturing'}(Department))))` gives employees; count = count of these. In pure RA:  
-`T ← Employee ⋈ (π_{Dept#}(σ_{Dname='Manufacturing'}(Department)))` then `G_{COUNT(Emp#)→Num}(T)`.
+`DeptM ← σ(Dname='Manufacturing')(Department)`  
+`Res ← π(Dept#)(DeptM ⋈(Dept#.Dept#=Employee.Dept#) Employee)`  
+`Count ← ( )G(COUNT(Emp#))(Res)` (or count tuples of employees in that dept): better: `π(Ename)(Employee ⋈(Dept#)(π(Dept#)(σ(Dname='Manufacturing')(Department))))` gives employees; count = count of these. In pure RA:  
+`T ← Employee ⋈ (π(Dept#)(σ(Dname='Manufacturing')(Department)))` then `G(COUNT(Emp#)→Num)(T)`.
 
-2. **RA (boss of "Sbarama"):** Let S be employee named Sbarama: `Semp ← σ_{Ename='Sbarama'}(Employee)`. Boss is Employee whose Emp# = Semp.Boss#:  
-`π_{Ename}(ρ_{Boss(Emp#,Ename,Salary,Boss#,Address,Dept#)}(Employee) ⋈_{Boss.Emp# = Semp.Boss#} Semp)` or simply:  
-`π_{B.Ename}(Employee B ⋈_{B.Emp# = E.Boss#} (σ_{Ename='Sbarama'}(Employee) E))`.
+2. **RA (boss of "Sbarama"):** Let S be employee named Sbarama: `Semp ← σ(Ename='Sbarama')(Employee)`. Boss is Employee whose Emp# = Semp.Boss#:  
+`π(Ename)(ρ(Boss(Emp#,Ename,Salary,Boss#,Address,Dept#))(Employee) ⋈(Boss.Emp# = Semp.Boss#) Semp)` or simply:  
+`π(B.Ename)(Employee B ⋈(B.Emp# = E.Boss#) (σ(Ename='Sbarama')(Employee) E))`.
 
 3. **RA (Emp name, Dept name, Project name where he is PI):** Employee is PI of Project ⇒ Project.PI = Employee.Emp#:  
-`π_{Ename, Dname, Pname}(Employee ⋈_{Employee.Emp# = Project.PI} Project ⋈_{Employee.Dept# = Department.Dept#} Department)` (assuming the question means projects where employee is PI; joins as above).
+`π(Ename, Dname, Pname)(Employee ⋈(Employee.Emp# = Project.PI) Project ⋈(Employee.Dept# = Department.Dept#) Department)` (assuming the question means projects where employee is PI; joins as above).
 
 4. **TRC (Dept name, HoD name, HoD salary):**  
 `{ t.Dname, e.Ename, e.Salary | t ∈ Department ∧ e ∈ Employee ∧ t.HoD = e.Emp# }`.
@@ -107,7 +107,7 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 ---
 
 ### Q5(b) — 5 Marks
-**Find the minimal set of FDs / Minimum Cover for:**  F=\{A→ B,\ AB→ C,\ D→ AC,\ D→ E\} . (same as 2023/2025 Q5b)
+**Find the minimal set of FDs / Minimum Cover for:**  F={A→ B,\ AB→ C,\ D→ AC,\ D→ E} . (same as 2023/2025 Q5b)
 
 **Answer:** Minimal cover is **{A→B, AB→C, D→A, D→E}** (steps: RHS split gives D→A,D→C; D→C redundant via D→A→B→AB gives C).
 
@@ -195,21 +195,21 @@ Employee(Emp#, Ename, Salary, Boss#, Address, Dept#); Department(Dept#, Dname, H
 
 **Answer:**  
 Given:
-- A = π_{eno,edno,ename,dname,age}(Employee ⋈_{edno=dno} Department)
-- B = π_{dname,pdno,allocation,pname}(Department ⋈_{dno=pdno} Project)
-- Result = π_{eno,ename,dname,allocation,pname}(σ_{age<45}(A ⋈_{dno=pdno} B))
+- A = π(eno,edno,ename,dname,age)(Employee ⋈(edno=dno) Department)
+- B = π(dname,pdno,allocation,pname)(Department ⋈(dno=pdno) Project)
+- Result = π(eno,ename,dname,allocation,pname)(σ(age<45)(A ⋈(dno=pdno) B))
 
 **Query tree (text):**
 ```
-                        π_{eno,ename,dname,allocation,pname}
+                        π(eno,ename,dname,allocation,pname}
                                     \
-                        σ_{age < 45}
+                        σ(age < 45}
                                     \
-                    ⋈_{dno = pdno}  (join of A result and B result on dno)
+                    ⋈(dno = pdno}  (join of A result and B result on dno)
                     /                              \
         (A: π eno,edno,ename,dname,age)        (B: π dname,pdno,allocation,pname)
                     \                              \
-        ⋈_{edno=dno}                          ⋈_{dno=pdno}
+        ⋈(edno=dno}                          ⋈(dno=pdno}
         /            \                        /            \
     Employee        Department            Department      Project
 ```
@@ -220,12 +220,12 @@ Given:
 - Employee tuple: eno(10)+edno(10)+ename(30)+... but given relation has those attrs in context; assume Employee provides eno,edno,ename,age etc., Dept gives dno,dname. Compute stepwise:
 - A attributes: eno,edno,ename,dname,age ⇒ size = 10+10+30+20+2 = 72 bytes/tuple. Employee has 1000 rows, Department 20; join Employee⋈Dept on edno=dno gives up to 1000 (if each emp has a dept) tuples ⇒ A has ~1000 tuples, size ~72 KB.
 - B attributes: dname,pdno,allocation,pname ⇒ 20+10+30+25 = 85 bytes/tuple. Dept 20, Project 30 joined on dno=pdno ⇒ up to 30 tuples (if projects linked) ⇒ B has ~30 tuples, size ~2.55 KB.
-- A⋈_{dno=pdno} B: join A (has edno/dno? written edno in A but says `dno=pdno` in final join — likely A has dno, B has pdno/dno linked; assume join on department key dno) gives combined attrs from A union B minus join key duplication: A gives eno,edno,ename,dname,age; B gives dname,pdno,allocation,pname ⇒ result before projection has eno,edno,ename,dname,age,pdno,allocation,pname. Size ~10+10+30+20+2+10+30+25 = 137 bytes/tuple. Estimated joined tuples: roughly min related ones, say ~1000 in worst naive but better use given counts: A gives 1000 (employees) linked to depts, B gives projects per dept (30 total) ⇒ join gives ~number of (emp,project-in-same-dept) which could be larger; but exam expects formulaic: compute sizes of intermediate relations A,B and the join result size estimate.
+- A⋈(dno=pdno) B: join A (has edno/dno? written edno in A but says `dno=pdno` in final join — likely A has dno, B has pdno/dno linked; assume join on department key dno) gives combined attrs from A union B minus join key duplication: A gives eno,edno,ename,dname,age; B gives dname,pdno,allocation,pname ⇒ result before projection has eno,edno,ename,dname,age,pdno,allocation,pname. Size ~10+10+30+20+2+10+30+25 = 137 bytes/tuple. Estimated joined tuples: roughly min related ones, say ~1000 in worst naive but better use given counts: A gives 1000 (employees) linked to depts, B gives projects per dept (30 total) ⇒ join gives ~number of (emp,project-in-same-dept) which could be larger; but exam expects formulaic: compute sizes of intermediate relations A,B and the join result size estimate.
 - A: 1000 tuples × 72 bytes = 72,000 bytes.
 - B: 30 tuples × 85 bytes = 2,550 bytes.
-- After σ_{age<45} on A (assume some fraction, say half) ~500 tuples ×72 = 36,000 bytes, joined with B (30) ⇒ up to 500×30 but more tightly by dno matches: roughly estimated ~ (500 emp-tuples relevant) joined to their dept’s projects (avg 30/20=1.5) ⇒ ~750 tuples ×137 bytes ≈ 102,750 bytes. Final projection gives eno,ename,dname,allocation,pname = 10+30+20+30+25 = 115 bytes/tuple.
+- After σ(age<45) on A (assume some fraction, say half) ~500 tuples ×72 = 36,000 bytes, joined with B (30) ⇒ up to 500×30 but more tightly by dno matches: roughly estimated ~ (500 emp-tuples relevant) joined to their dept’s projects (avg 30/20=1.5) ⇒ ~750 tuples ×137 bytes ≈ 102,750 bytes. Final projection gives eno,ename,dname,allocation,pname = 10+30+20+30+25 = 115 bytes/tuple.
 
-**Exam-style concise answer:** “A has 1000×72B=72KB, B has 30×85B=2.55KB. Join A⋈B on dno produces tuples of size 137B; with ~1000×1 (avg) matches ~137KB intermediate, after σ_{age<45} (say 50%) and projection to 115B gives ~57.5KB result. (Exact depends on join selectivity.)”
+**Exam-style concise answer:** “A has 1000×72B=72KB, B has 30×85B=2.55KB. Join A⋈B on dno produces tuples of size 137B; with ~1000×1 (avg) matches ~137KB intermediate, after σ(age<45) (say 50%) and projection to 115B gives ~57.5KB result. (Exact depends on join selectivity.)”
 
 ---
 
